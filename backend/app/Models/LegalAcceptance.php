@@ -10,6 +10,8 @@ class LegalAcceptance extends Model
 {
     use HasUuids;
 
+    protected $table = 'legal_acceptance';
+
     public $timestamps = false;
 
     protected $fillable = [

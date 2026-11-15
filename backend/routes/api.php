@@ -1,10 +1,40 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/health', function () {
-    return response()->json([
-        'status' => 'ok',
-        'message' => 'Laravel API is running',
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PasswordController;
+use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\LegalAcceptanceController;
+
+// Endpoint publik
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::post('/forgot-password', [
+    PasswordController::class,
+    'forgotPassword'
+]);
+
+Route::post('/reset-password', [
+    PasswordController::class,
+    'resetPassword'
+]);
+
+// Endpoint yang membutuhkan autentikasi
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/me', [AuthController::class, 'me']);
+
+    Route::get('/profile', [ProfileController::class, 'show']);
+
+    Route::put('/profile', [ProfileController::class, 'update']);
+
+    Route::get('/legal-acceptances', [
+        LegalAcceptanceController::class,
+        'index'
     ]);
 });
