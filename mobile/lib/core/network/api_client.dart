@@ -1,0 +1,87 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../config/api_config.dart';
+import '../errors/api_exception.dart';
+import '../storage/token_storage.dart';
+
+class ApiClient {
+  ApiClient(this.tokenStorage);
+
+  final TokenStorage tokenStorage;
+
+  Uri _url(String path) {
+    final base = ApiConfig.baseUrl.endsWith('/')
+        ? ApiConfig.baseUrl.substring(0, ApiConfig.baseUrl.length - 1)
+        : ApiConfig.baseUrl;
+
+    return Uri.parse('$base/$path');
+  }
+
+  Future<Map<String, String>> _headers() async {
+    final token = await tokenStorage.getToken();
+
+    return {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+    };
+  }
+
+  Future<Map<String, dynamic>> get(String path) async {
+    final response = await http
+        .get(_url(path), headers: await _headers())
+        .timeout(const Duration(seconds: 20));
+
+    return _handleResponse(response);
+  }
+
+  Future<Map<String, dynamic>> post(
+    String path,
+    Map<String, dynamic> body,
+  ) async {
+    final response = await http
+        .post(_url(path), headers: await _headers(), body: jsonEncode(body))
+        .timeout(const Duration(seconds: 25));
+
+    return _handleResponse(response);
+  }
+
+  Map<String, dynamic> _handleResponse(http.Response response) {
+    Map<String, dynamic> result = {};
+
+    try {
+      final decoded = jsonDecode(response.body);
+
+      if (decoded is Map<String, dynamic>) {
+        result = decoded;
+      }
+    } catch (_) {
+      // Respons server bukan JSON.
+    }
+
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return result;
+    }
+
+    String message =
+        result['message']?.toString() ?? 'Terjadi kesalahan pada server.';
+
+    final errors = result['errors'];
+
+    if (errors is Map && errors.isNotEmpty) {
+      final firstError = errors.values.first;
+
+      if (firstError is List && firstError.isNotEmpty) {
+        message = firstError.first.toString();
+      }
+    }
+
+    throw ApiException(
+      message: message,
+      statusCode: response.statusCode,
+      code: result['code']?.toString(),
+    );
+  }
+}
