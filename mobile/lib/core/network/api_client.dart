@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
 import '../errors/api_exception.dart';
 import '../storage/token_storage.dart';
+import 'progress_multipart_request.dart';
 
 class ApiClient {
   ApiClient(this.tokenStorage);
@@ -45,6 +46,31 @@ class ApiClient {
         .post(_url(path), headers: await _headers(), body: jsonEncode(body))
         .timeout(const Duration(seconds: 25));
 
+    return _handleResponse(response);
+  }
+
+  Future<Map<String, dynamic>> postMultipart(
+    String path, {
+    required Map<String, String> fields,
+    required List<MapEntry<String, String>> files,
+    void Function(int sent, int total)? onProgress,
+  }) async {
+    final request = ProgressMultipartRequest(
+      'POST',
+      _url(path),
+      onProgress: onProgress,
+    );
+    final token = await tokenStorage.getToken();
+    request.headers['Accept'] = 'application/json';
+    if (token != null && token.isNotEmpty) {
+      request.headers['Authorization'] = 'Bearer $token';
+    }
+    request.fields.addAll(fields);
+    for (final file in files) {
+      request.files.add(await http.MultipartFile.fromPath(file.key, file.value));
+    }
+    final streamed = await request.send().timeout(const Duration(seconds: 60));
+    final response = await http.Response.fromStream(streamed);
     return _handleResponse(response);
   }
 

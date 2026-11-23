@@ -10,6 +10,8 @@ class ReportStatusHistory extends Model
 {
     use HasUuids;
 
+    protected $table = 'report_status_history';
+
     public $timestamps = false;
 
     protected $fillable = [

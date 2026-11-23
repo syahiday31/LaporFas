@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\LegalAcceptanceController;
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\ReportController;
 
 // Endpoint publik
 Route::post('/register', [AuthController::class, 'register']);
@@ -37,4 +39,10 @@ Route::middleware('auth:sanctum')->group(function () {
         LegalAcceptanceController::class,
         'index'
     ]);
+
+    // Modul Warga
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::get('/reports', [ReportController::class, 'index']);
+    Route::get('/reports/{report}', [ReportController::class, 'show']);
+    Route::post('/reports', [ReportController::class, 'store']);
 });

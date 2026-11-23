@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/app.dart';
 import 'core/config/api_config.dart';
@@ -12,8 +13,9 @@ import 'features/auth/presentation/providers/auth_controller.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final storage = TokenStorage();
+  final apiClient = ApiClient(storage);
   final repository = AuthRepositoryImpl(
-    remote: AuthRemoteDataSource(ApiClient(storage)),
+    remote: AuthRemoteDataSource(apiClient),
     storage: storage,
   );
   final controller = AuthController(repository);
@@ -22,6 +24,7 @@ Future<void> main() async {
       serverClientId: ApiConfig.googleServerClientId,
     );
   }
+  await initializeDateFormatting('id_ID');
   await controller.restoreSession();
-  runApp(LaporFasApp(controller: controller));
+  runApp(LaporFasApp(controller: controller, apiClient: apiClient));
 }

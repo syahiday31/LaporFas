@@ -4,10 +4,18 @@ import 'theme/app_theme.dart';
 import '../features/auth/presentation/pages/home_page.dart';
 import '../features/auth/presentation/pages/login_page.dart';
 import '../features/auth/presentation/providers/auth_controller.dart';
+import '../core/network/api_client.dart';
+import '../features/auth/domain/entities/auth_user.dart';
+import '../features/reports/presentation/pages/warga_gate.dart';
 
 class LaporFasApp extends StatelessWidget {
-  const LaporFasApp({super.key, required this.controller});
+  const LaporFasApp({
+    super.key,
+    required this.controller,
+    required this.apiClient,
+  });
   final AuthController controller;
+  final ApiClient apiClient;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'LaporFas',
@@ -15,9 +23,21 @@ class LaporFasApp extends StatelessWidget {
     theme: AppTheme.light,
     home: AnimatedBuilder(
       animation: controller,
-      builder: (context, child) => controller.currentUser == null
-          ? LoginPage(controller: controller)
-          : HomePage(controller: controller, user: controller.currentUser!),
+      builder: (context, child) {
+        final AuthUser? user = controller.currentUser;
+        if (user == null) {
+          return LoginPage(controller: controller);
+        }
+        if (user.role == 'warga') {
+          return WargaGate(
+            key: ValueKey(user.id),
+            controller: controller,
+            user: user,
+            apiClient: apiClient,
+          );
+        }
+        return HomePage(controller: controller, user: user);
+      },
     ),
   );
 }
