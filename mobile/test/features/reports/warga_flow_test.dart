@@ -211,6 +211,13 @@ void main() {
 
     await tester.tap(find.text('Profil').first);
     await tester.pumpAndSettle();
+    expect(find.text('Nama Lengkap'), findsOneWidget);
+    await tester.tap(find.text('Edit Profil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nama Pengguna'), findsOneWidget);
+    expect(find.text('Email'), findsOneWidget);
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
     expect(find.text('Keluar'), findsOneWidget);
   });
 
