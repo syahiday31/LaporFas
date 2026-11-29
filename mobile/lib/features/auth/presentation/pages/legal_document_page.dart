@@ -38,13 +38,31 @@ class LegalDocumentPage extends StatelessWidget {
                       ),
                       const Divider(),
                       Expanded(
-                        child: Center(
-                          child: Text(
+                        child: FutureBuilder<String>(
+                          future: DefaultAssetBundle.of(context).loadString(
                             terms
-                                ? 'Naskah syarat dan ketentuan resmi LaporFas belum tersedia.'
-                                : 'Naskah kebijakan privasi resmi LaporFas belum tersedia.',
-                            textAlign: TextAlign.center,
+                                ? 'assets/legal/terms.txt'
+                                : 'assets/legal/privacy.txt',
                           ),
+                          builder: (context, snapshot) {
+                            if (snapshot.hasError) {
+                              return const Center(
+                                child: Text('Dokumen tidak dapat dimuat.'),
+                              );
+                            }
+                            if (!snapshot.hasData) {
+                              return const Center(
+                                child: CircularProgressIndicator(),
+                              );
+                            }
+
+                            return SingleChildScrollView(
+                              child: SelectableText(
+                                snapshot.data!,
+                                style: const TextStyle(height: 1.5),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],

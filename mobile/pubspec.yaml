@@ -82,6 +82,9 @@ flutter:
     - assets/images/loginpage_city.svg
     - assets/images/registerpage_material.svg
     - assets/images/registerpage_city.png
+    - assets/images/forgotpasswordpage_city.svg
+    - assets/legal/terms.txt
+    - assets/legal/privacy.txt
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

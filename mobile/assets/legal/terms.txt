@@ -1,0 +1,140 @@
+Terakhir diperbarui: [Tanggal, Bulan, Tahun]
+
+1. Ketentuan Umum
+
+Selamat datang di LaporFas.
+
+LaporFas merupakan aplikasi yang menyediakan sarana bagi masyarakat untuk menyampaikan laporan mengenai kondisi, kerusakan, dan permasalahan fasilitas umum. Aplikasi ini bertujuan mempermudah proses penyampaian laporan serta membantu pengelolaan dan pemantauan laporan yang disampaikan oleh pengguna.
+
+Syarat dan Ketentuan ini mengatur hak, kewajiban, serta tanggung jawab pengguna dan pengelola dalam penggunaan aplikasi LaporFas.
+
+Dengan membuat akun, mengakses, atau menggunakan LaporFas, pengguna dianggap telah membaca, memahami, dan menyetujui Syarat dan Ketentuan ini.
+
+2. Definisi
+
+Dalam dokumen ini:
+
+1. LaporFas adalah aplikasi pelaporan fasilitas umum beserta seluruh fitur dan layanan yang tersedia di dalamnya.
+2. Pengelola adalah [Nama individu, organisasi, instansi, atau badan hukum] yang bertanggung jawab atas pengoperasian LaporFas.
+3. Pengguna adalah setiap individu yang mengakses atau menggunakan aplikasi LaporFas.
+4. Akun adalah identitas pengguna yang terdaftar dan digunakan untuk mengakses layanan LaporFas.
+5. Laporan adalah informasi yang disampaikan pengguna mengenai kondisi, kerusakan, atau permasalahan fasilitas umum.
+6. Administrator adalah pihak yang diberikan kewenangan untuk mengelola aplikasi dan melakukan peninjauan terhadap laporan.
+
+3. Pendaftaran dan Penggunaan Akun
+
+1. Pengguna wajib memberikan informasi yang benar, lengkap, dan dapat dipertanggungjawabkan ketika melakukan pendaftaran.
+2. Pendaftaran akun dapat dilakukan melalui mekanisme autentikasi Google yang tersedia pada aplikasi.
+3. Pengguna wajib memberikan nomor telepon aktif dan unik sesuai persyaratan pendaftaran LaporFas.
+4. Setiap nomor telepon hanya dapat digunakan untuk satu akun sesuai ketentuan sistem.
+5. Pengguna bertanggung jawab menjaga keamanan akun dan perangkat yang digunakan untuk mengakses LaporFas.
+6. Pengguna dilarang menggunakan identitas orang lain tanpa izin atau membuat akun untuk tujuan yang melanggar hukum.
+7. Apabila terdapat dugaan penyalahgunaan akun, pengguna dapat menghubungi pengelola melalui kontak resmi LaporFas.
+
+4. Penggunaan Layanan Pelaporan
+
+1. Pengguna dapat menggunakan LaporFas untuk menyampaikan laporan mengenai fasilitas umum sesuai kategori yang tersedia.
+2. Setiap laporan harus disertai informasi yang jelas, relevan, dan sesuai dengan kondisi sebenarnya.
+3. Pengguna bertanggung jawab atas kebenaran informasi, deskripsi, foto, serta lokasi yang disertakan dalam laporan.
+4. Pengguna dapat memantau laporan melalui fitur yang tersedia pada aplikasi.
+5. Pengiriman laporan melalui LaporFas tidak secara otomatis menjamin bahwa laporan akan ditindaklanjuti atau bahwa permasalahan akan diselesaikan dalam jangka waktu tertentu.
+6. Tindak lanjut laporan bergantung pada proses verifikasi, kewenangan pihak yang menangani, serta kondisi dan ketersediaan sumber daya terkait.
+7. LaporFas bukan pengganti layanan pengaduan darurat. Untuk keadaan darurat, pengguna harus menghubungi layanan resmi yang berwenang.
+
+5. Hak dan Kewajiban Pengguna
+
+Pengguna berhak:
+
+1. Mengakses fitur LaporFas sesuai dengan ketentuan yang berlaku.
+2. Menyampaikan laporan mengenai permasalahan fasilitas umum.
+3. Memperoleh informasi mengenai perkembangan laporan melalui fitur yang tersedia.
+4. Mengelola informasi akun sesuai fasilitas yang disediakan.
+5. Memperoleh perlindungan atas data pribadi sesuai Kebijakan Privasi dan peraturan perundang-undangan.
+
+Pengguna berkewajiban:
+
+1. Menggunakan LaporFas dengan itikad baik dan bertanggung jawab.
+2. Memberikan informasi yang benar dan tidak menyesatkan.
+3. Menjaga keamanan akun.
+4. Menghormati hak, privasi, dan kepentingan orang lain.
+5. Tidak menggunakan aplikasi untuk kegiatan yang melanggar hukum.
+6. Mematuhi Syarat dan Ketentuan serta Kebijakan Privasi LaporFas.
+
+6. Larangan Penggunaan
+
+Pengguna dilarang menggunakan LaporFas untuk:
+
+1. Menyampaikan laporan palsu, menyesatkan, atau sengaja memanipulasi informasi.
+2. Mengunggah konten yang mengandung penghinaan, fitnah, ancaman, ujaran kebencian, pornografi, atau materi ilegal.
+3. Menyebarkan informasi pribadi milik orang lain tanpa dasar atau izin yang sah.
+4. Mengunggah foto atau dokumen yang melanggar hak cipta atau hak pihak lain.
+5. Melakukan tindakan penipuan, spam, atau penyalahgunaan sistem.
+6. Mengakses, mengubah, merusak, atau mengganggu sistem aplikasi tanpa kewenangan.
+7. Menggunakan aplikasi untuk kepentingan yang tidak sesuai dengan tujuan layanan.
+
+7. Konten dan Materi yang Dikirimkan Pengguna
+
+1. Pengguna tetap bertanggung jawab atas kepemilikan dan keabsahan konten yang dikirimkan melalui LaporFas.
+2. Pengguna memberikan izin terbatas kepada pengelola untuk menyimpan, melihat, memproses, dan menggunakan laporan beserta lampirannya sepanjang diperlukan untuk pengoperasian aplikasi, verifikasi, serta penanganan laporan.
+3. Apabila diperlukan, pengelola dapat meneruskan informasi laporan kepada pihak yang berwenang menangani permasalahan fasilitas umum.
+4. Izin tersebut tidak berarti bahwa kepemilikan konten pengguna dialihkan kepada pengelola.
+5. Pengguna harus memastikan bahwa konten yang dikirimkan tidak melanggar hak pihak lain.
+
+8. Pengelolaan dan Peninjauan Laporan
+
+1. Pengelola berhak melakukan peninjauan terhadap laporan yang dikirimkan pengguna.
+2. Pengelola dapat meminta informasi tambahan apabila laporan belum cukup jelas untuk diproses.
+3. Pengelola dapat menolak, membatasi, atau menghapus laporan yang tidak sesuai dengan Syarat dan Ketentuan.
+4. Pengelola dapat membatasi akses akun yang terbukti melakukan penyalahgunaan aplikasi.
+5. Peninjauan laporan tidak selalu berarti bahwa pengelola memiliki kewenangan untuk memperbaiki fasilitas umum yang dilaporkan.
+
+9. Ketersediaan dan Perubahan Layanan
+
+1. Pengelola berupaya menyediakan layanan LaporFas agar dapat digunakan sebagaimana mestinya.
+2. Pengelola dapat melakukan pemeliharaan, pembaruan, atau perbaikan sistem yang menyebabkan sebagian layanan tidak tersedia untuk sementara waktu.
+3. Pengelola berhak mengembangkan, mengubah, menambahkan, atau menghentikan fitur aplikasi dengan memperhatikan hak pengguna dan ketentuan hukum yang berlaku.
+4. Pengelola akan berupaya memberikan pemberitahuan apabila perubahan layanan berdampak signifikan terhadap pengguna.
+
+10. Hak Kekayaan Intelektual
+
+Nama, logo, desain antarmuka, perangkat lunak, dan elemen lain yang merupakan milik LaporFas dilindungi oleh ketentuan peraturan perundang-undangan mengenai hak kekayaan intelektual.
+
+Pengguna tidak diperbolehkan menyalin, mengubah, mendistribusikan, atau menggunakan elemen tersebut tanpa izin dari pemegang hak yang bersangkutan, kecuali diperbolehkan oleh peraturan perundang-undangan.
+
+11. Penangguhan dan Penghapusan Akun
+
+1. Pengguna dapat mengajukan penghapusan akun melalui fasilitas yang tersedia atau menghubungi pengelola.
+2. Pengelola dapat menangguhkan atau membatasi akun apabila ditemukan pelanggaran terhadap Syarat dan Ketentuan.
+3. Penghapusan akun tidak selalu mengakibatkan penghapusan langsung seluruh informasi laporan apabila informasi tersebut masih diperlukan untuk tujuan yang sah atau diwajibkan oleh peraturan perundang-undangan.
+4. Pengelolaan dan penghapusan data pribadi dilakukan sesuai Kebijakan Privasi LaporFas.
+
+12. Batasan Tanggung Jawab
+
+1. Pengguna memahami bahwa LaporFas merupakan sarana penyampaian dan pengelolaan laporan.
+2. Pengelola tidak menjamin bahwa seluruh laporan akan memperoleh tindak lanjut atau penyelesaian dalam jangka waktu tertentu.
+3. Pengelola tidak bertanggung jawab atas informasi yang sengaja disampaikan secara tidak benar oleh pengguna.
+4. Pengelola tidak bertanggung jawab atas gangguan yang berasal dari keadaan di luar kendali wajar pengelola, sepanjang sesuai dengan ketentuan peraturan perundang-undangan.
+5. Ketentuan ini tidak menghapus tanggung jawab pengelola yang berdasarkan hukum tetap menjadi kewajibannya.
+
+13. Perubahan Syarat dan Ketentuan
+
+Pengelola dapat memperbarui Syarat dan Ketentuan apabila terdapat perubahan layanan, kebijakan operasional, atau peraturan perundang-undangan.
+
+Setiap perubahan akan diinformasikan melalui aplikasi atau saluran komunikasi resmi LaporFas. Perubahan yang berdampak signifikan akan diberitahukan sebelum diberlakukan.
+
+14. Hukum yang Berlaku dan Penyelesaian Perselisihan
+
+Syarat dan Ketentuan ini tunduk pada hukum Republik Indonesia.
+
+Apabila terjadi perselisihan terkait penggunaan LaporFas, para pihak akan mengupayakan penyelesaian melalui musyawarah terlebih dahulu. Apabila tidak tercapai kesepakatan, penyelesaian dilakukan melalui mekanisme dan lembaga yang berwenang sesuai peraturan perundang-undangan.
+
+15. Kontak Pengelola
+
+Apabila pengguna memiliki pertanyaan, keluhan, atau membutuhkan informasi lebih lanjut mengenai Syarat dan Ketentuan ini, pengguna dapat menghubungi:
+
+• Pengelola: [Nama pengelola]
+• Email: [Alamat email resmi]
+• Nomor telepon: [Nomor kontak resmi]
+• Alamat: [Alamat pengelola]
+
+Dengan menggunakan LaporFas, pengguna menyatakan telah membaca dan menyetujui Syarat dan Ketentuan ini.
