@@ -26,7 +26,7 @@ class _RegisterPageState extends State<RegisterPage> {
   static const Color _hintColor = Color(0xFF6F8DBD);
   static const Color _textColor = Color(0xFF303846);
 
-  static const String _cityAsset = 'assets/images/registerpage_city.svg';
+  static const String _cityAsset = 'assets/images/registerpage_city.png';
   static const String _waveAsset = 'assets/images/registerpage_material.svg';
 
   final _form = GlobalKey<FormState>();
@@ -237,7 +237,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   Widget _header() {
     return SizedBox(
-      height: 120,
+      height: 130,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -248,7 +248,7 @@ class _RegisterPageState extends State<RegisterPage> {
             child: SizedBox(
               width: 159,
               height: 121,
-              child: SvgPicture.asset(
+              child: Image.asset(
                 _cityAsset,
                 fit: BoxFit.contain,
                 alignment: Alignment.topRight,
@@ -413,115 +413,112 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
       backgroundColor: _pageBackground,
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.fromLTRB(23, 14, 23, 12),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: (constraints.maxHeight - 26)
-                      .clamp(0, double.infinity)
-                      .toDouble(),
+        child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(23, 14, 23, 20),
+          child: Form(
+            key: _form,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _header(),
+                const SizedBox(height: 14),
+
+                _inputField(
+                  controller: _name,
+                  hint: 'Nama Lengkap',
+                  icon: Icons.person,
+                  validator: _validateName,
+                  autofillHints: const [AutofillHints.name],
                 ),
-                child: IntrinsicHeight(
-                  child: Form(
-                    key: _form,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _header(),
-                        const SizedBox(height: 14),
-                        _inputField(
-                          controller: _name,
-                          hint: 'Nama Lengkap',
-                          icon: Icons.person,
-                          validator: _validateName,
-                          autofillHints: const [AutofillHints.name],
-                        ),
-                        const SizedBox(height: 6),
-                        _inputField(
-                          controller: _email,
-                          hint: 'Email Aktif',
-                          icon: Icons.email,
-                          keyboardType: TextInputType.emailAddress,
-                          validator: _validateEmail,
-                          autofillHints: const [AutofillHints.email],
-                        ),
-                        const SizedBox(height: 6),
-                        _inputField(
-                          controller: _phone,
-                          hint: 'Nomor Telepon',
-                          icon: Icons.phone,
-                          keyboardType: TextInputType.phone,
-                          validator: _validatePhone,
-                          autofillHints: const [AutofillHints.telephoneNumber],
-                        ),
-                        const SizedBox(height: 11),
-                        const Text(
-                          'Buat kata sandi akun anda',
-                          style: TextStyle(
-                            color: _hintColor,
-                            fontSize: 13,
-                            height: 1.2,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        _inputField(
-                          controller: _password,
-                          hint: 'Password',
-                          icon: Icons.lock,
-                          obscureText: _obscurePassword,
-                          onToggleObscure: () => setState(
-                            () => _obscurePassword = !_obscurePassword,
-                          ),
-                          validator: _validatePassword,
-                          textInputAction: TextInputAction.next,
-                          autofillHints: const [AutofillHints.newPassword],
-                        ),
-                        const SizedBox(height: 6),
-                        _inputField(
-                          controller: _confirmation,
-                          hint: 'Konfirmasi Password',
-                          icon: Icons.lock,
-                          obscureText: _obscureConfirmation,
-                          onToggleObscure: () => setState(
-                            () => _obscureConfirmation = !_obscureConfirmation,
-                          ),
-                          validator: _validateConfirmation,
-                          textInputAction: TextInputAction.done,
-                          autofillHints: const [AutofillHints.newPassword],
-                        ),
-                        const SizedBox(height: 9),
-                        _passwordGuidance(),
-                        const SizedBox(height: 18),
-                        _acceptanceRow(),
-                        const SizedBox(height: 9),
-                        AnimatedBuilder(
-                          animation: widget.controller,
-                          builder: (context, child) {
-                            return SizedBox(
-                              height: 49,
-                              width: double.infinity,
-                              child: PrimaryButton(
-                                label: 'Daftar',
-                                loading: widget.controller.isLoading,
-                                onPressed: widget.controller.isLoading
-                                    ? null
-                                    : _register,
-                              ),
-                            );
-                          },
-                        ),
-                        const SizedBox(height: 14),
-                        _footer(),
-                      ],
-                    ),
+                const SizedBox(height: 6),
+
+                _inputField(
+                  controller: _email,
+                  hint: 'Email Aktif',
+                  icon: Icons.email,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: _validateEmail,
+                  autofillHints: const [AutofillHints.email],
+                ),
+                const SizedBox(height: 6),
+
+                _inputField(
+                  controller: _phone,
+                  hint: 'Nomor Telepon',
+                  icon: Icons.phone,
+                  keyboardType: TextInputType.phone,
+                  validator: _validatePhone,
+                  autofillHints: const [AutofillHints.telephoneNumber],
+                ),
+                const SizedBox(height: 11),
+
+                const Text(
+                  'Buat kata sandi akun anda',
+                  style: TextStyle(
+                    color: _hintColor,
+                    fontSize: 13,
+                    height: 1.2,
                   ),
                 ),
-              ),
-            );
-          },
+                const SizedBox(height: 8),
+
+                _inputField(
+                  controller: _password,
+                  hint: 'Password',
+                  icon: Icons.lock,
+                  obscureText: _obscurePassword,
+                  onToggleObscure: () =>
+                      setState(() => _obscurePassword = !_obscurePassword),
+                  validator: _validatePassword,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.newPassword],
+                ),
+                const SizedBox(height: 6),
+
+                _inputField(
+                  controller: _confirmation,
+                  hint: 'Konfirmasi Password',
+                  icon: Icons.lock,
+                  obscureText: _obscureConfirmation,
+                  onToggleObscure: () => setState(
+                    () => _obscureConfirmation = !_obscureConfirmation,
+                  ),
+                  validator: _validateConfirmation,
+                  textInputAction: TextInputAction.done,
+                  autofillHints: const [AutofillHints.newPassword],
+                ),
+                const SizedBox(height: 9),
+
+                _passwordGuidance(),
+                const SizedBox(height: 18),
+
+                _acceptanceRow(),
+                const SizedBox(height: 9),
+
+                AnimatedBuilder(
+                  animation: widget.controller,
+                  builder: (context, child) {
+                    return SizedBox(
+                      height: 49,
+                      width: double.infinity,
+                      child: PrimaryButton(
+                        label: 'Daftar',
+                        loading: widget.controller.isLoading,
+                        onPressed: widget.controller.isLoading
+                            ? null
+                            : _register,
+                      ),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: 14),
+                _footer(),
+              ],
+            ),
+          ),
         ),
       ),
     );
