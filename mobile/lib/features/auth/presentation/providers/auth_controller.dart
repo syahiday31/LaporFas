@@ -71,12 +71,22 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-  Future<void> googleLogin(String idToken) async {
+  Future<void> googleLogin(
+    String idToken, {
+    String? phone,
+    bool termsAccepted = false,
+    bool privacyAccepted = false,
+  }) async {
     isLoading = true;
     notifyListeners();
 
     try {
-      currentUser = await repository.googleLogin(idToken);
+      currentUser = await repository.googleLogin(
+        idToken: idToken,
+        phone: phone,
+        termsAccepted: termsAccepted,
+        privacyAccepted: privacyAccepted,
+      );
     } finally {
       isLoading = false;
       notifyListeners();

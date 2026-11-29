@@ -39,8 +39,18 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<AuthUser> googleLogin(String idToken) async {
-    final response = await remote.googleLogin(idToken);
+  Future<AuthUser> googleLogin({
+    required String idToken,
+    String? phone,
+    bool termsAccepted = false,
+    bool privacyAccepted = false,
+  }) async {
+    final response = await remote.googleLogin(
+      idToken: idToken,
+      phone: phone,
+      termsAccepted: termsAccepted,
+      privacyAccepted: privacyAccepted,
+    );
 
     return _saveSession(response);
   }

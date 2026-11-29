@@ -1,4 +1,3 @@
-import '../../../../core/config/api_config.dart';
 import '../../../../core/network/api_client.dart';
 
 class AuthRemoteDataSource {
@@ -28,8 +27,18 @@ class AuthRemoteDataSource {
     });
   }
 
-  Future<Map<String, dynamic>> googleLogin(String idToken) {
-    return api.post(ApiConfig.googleLoginPath, {'id_token': idToken});
+  Future<Map<String, dynamic>> googleLogin({
+    required String idToken,
+    String? phone,
+    bool termsAccepted = false,
+    bool privacyAccepted = false,
+  }) {
+    return api.post('google-login', {
+      'id_token': idToken,
+      'phone': ?phone,
+      'terms_accepted': termsAccepted,
+      'privacy_accepted': privacyAccepted,
+    });
   }
 
   Future<Map<String, dynamic>> forgotPassword(String email) {

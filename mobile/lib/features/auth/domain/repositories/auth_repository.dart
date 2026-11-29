@@ -14,7 +14,12 @@ abstract interface class AuthRepository {
     required String confirmation,
   });
 
-  Future<AuthUser> googleLogin(String idToken);
+  Future<AuthUser> googleLogin({
+    required String idToken,
+    String? phone,
+    bool termsAccepted = false,
+    bool privacyAccepted = false,
+  });
 
   Future<void> forgotPassword(String email);
 

@@ -2,7 +2,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Api\GoogleAuthController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\ProfileController;
@@ -13,7 +13,10 @@ use App\Http\Controllers\Api\ReportController;
 // Endpoint publik
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-
+Route::post('/google-login', [
+    GoogleAuthController::class,
+    'login'
+])->middleware('throttle:10,1');
 Route::post('/forgot-password', [
     PasswordController::class,
     'forgotPassword'
@@ -45,4 +48,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reports', [ReportController::class, 'index']);
     Route::get('/reports/{report}', [ReportController::class, 'show']);
     Route::post('/reports', [ReportController::class, 'store']);
+});
+
+Route::get('/health', function () {
+    return response()->json([
+        'status' => 'ok',
+        'message' => 'LaporFas API is running',
+    ]);
 });

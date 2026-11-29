@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import 'legal_document_page.dart';
 import '../../../../core/config/api_config.dart';
 import '../../../../core/errors/api_exception.dart';
 import '../../../../shared/widgets/auth_text_field.dart';
@@ -50,23 +51,142 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
+  Future<_GoogleRegistrationData?> _completeGoogleProfile() async {
+    final phoneController = TextEditingController();
+    var termsAccepted = false;
+    var privacyAccepted = false;
+
+    final result = await showDialog<_GoogleRegistrationData>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Lengkapi Profil'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Kami memerlukan nomor telepon untuk melengkapi akun LaporFas kamu.',
+                ),
+                const SizedBox(height: 15),
+                TextField(
+                  controller: phoneController,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(
+                    labelText: 'Nomor Telepon',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: termsAccepted,
+                  onChanged: (value) => setDialogState(
+                    () => termsAccepted = value ?? false,
+                  ),
+                  title: const Text(
+                    'Saya menyetujui Syarat dan Ketentuan.',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const LegalDocumentPage(kind: 'terms'),
+                    ),
+                  ),
+                  child: const Text('Baca Syarat dan Ketentuan'),
+                ),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: privacyAccepted,
+                  onChanged: (value) => setDialogState(
+                    () => privacyAccepted = value ?? false,
+                  ),
+                  title: const Text(
+                    'Saya menyetujui Kebijakan Privasi.',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const LegalDocumentPage(kind: 'privacy'),
+                    ),
+                  ),
+                  child: const Text('Baca Kebijakan Privasi'),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Batal'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (phoneController.text.trim().length < 8 ||
+                    !termsAccepted ||
+                    !privacyAccepted) {
+                  return;
+                }
+                Navigator.pop(
+                  dialogContext,
+                  _GoogleRegistrationData(
+                    phone: phoneController.text.trim(),
+                    termsAccepted: termsAccepted,
+                    privacyAccepted: privacyAccepted,
+                  ),
+                );
+              },
+              child: const Text('Lanjutkan'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    phoneController.dispose();
+    return result;
+  }
+
   Future<void> _googleLogin() async {
     if (ApiConfig.googleServerClientId.isEmpty) {
-      _message('Google OAuth Client ID belum dikonfigurasi.');
+      _message('Google Client ID belum dikonfigurasi.');
       return;
     }
     try {
       final account = await GoogleSignIn.instance.authenticate();
-      final token = account.authentication.idToken;
-      if (token == null || token.isEmpty) {
-        _message('Google tidak memberikan ID Token.');
+      final idToken = account.authentication.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        _message('ID Token Google tidak ditemukan.');
         return;
       }
-      await widget.controller.googleLogin(token);
-    } on ApiException catch (e) {
-      _message(e.message);
-    } catch (e) {
-      _message('Google Sign-In gagal: $e');
+
+      try {
+        await widget.controller.googleLogin(idToken);
+      } on ApiException catch (error) {
+        if (error.code != 'PHONE_REQUIRED') rethrow;
+
+        final details = await _completeGoogleProfile();
+        if (details == null) return;
+
+        await widget.controller.googleLogin(
+          idToken,
+          phone: details.phone,
+          termsAccepted: details.termsAccepted,
+          privacyAccepted: details.privacyAccepted,
+        );
+      }
+    } on ApiException catch (error) {
+      _message(error.message);
+    } catch (error) {
+      _message('Google Sign-In gagal: $error');
     }
   }
 
@@ -170,4 +290,16 @@ class _LoginPageState extends State<LoginPage> {
       ),
     ),
   );
+}
+
+class _GoogleRegistrationData {
+  const _GoogleRegistrationData({
+    required this.phone,
+    required this.termsAccepted,
+    required this.privacyAccepted,
+  });
+
+  final String phone;
+  final bool termsAccepted;
+  final bool privacyAccepted;
 }

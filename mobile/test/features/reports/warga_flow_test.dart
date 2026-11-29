@@ -135,7 +135,15 @@ class FakeAuthRepository implements AuthRepository {
     required String confirmation,
   }) async => user!;
   @override
-  Future<AuthUser> googleLogin(String idToken) async => user!;
+  Future<AuthUser> googleLogin({
+    required String idToken,
+    String? phone,
+    bool termsAccepted = false,
+    bool privacyAccepted = false,
+  }) async {
+    return user!;
+  }
+
   @override
   Future<void> forgotPassword(String email) async {}
   @override
