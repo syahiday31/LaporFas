@@ -72,6 +72,7 @@ class _WargaGateState extends State<WargaGate> {
           deps: snapshot.data!,
           authController: widget.controller,
           user: widget.user,
+          apiClient: widget.apiClient,
         );
       },
     );

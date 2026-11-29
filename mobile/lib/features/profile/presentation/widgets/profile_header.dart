@@ -22,8 +22,28 @@ class ProfileHeader extends StatelessWidget {
       height: safeTop + 142,
       width: double.infinity,
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          Positioned.fill(child: CustomPaint(painter: _ProfileHeaderPainter())),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 61,
+            child: SvgPicture.asset(
+              'assets/images/loginpage_city.svg',
+              fit: BoxFit.fill,
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: -25,
+            height: 47,
+            child: SvgPicture.asset(
+              'assets/images/loginpage_material.svg',
+              fit: BoxFit.fill,
+            ),
+          ),
           if (onBack != null)
             Positioned(
               left: 4,
@@ -139,90 +159,4 @@ class ProfileAvatar extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ProfileHeaderPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final skylineBottom = size.height - 38;
-    final buildings = [
-      (0.66, 34.0, 13.0),
-      (0.70, 56.0, 15.0),
-      (0.75, 43.0, 12.0),
-      (0.79, 74.0, 16.0),
-      (0.84, 49.0, 13.0),
-      (0.88, 94.0, 16.0),
-      (0.93, 62.0, 13.0),
-      (0.97, 40.0, 15.0),
-    ];
-    final skylinePaint = Paint()..color = const Color(0xFFDCE8FB);
-    for (final building in buildings) {
-      final rect = Rect.fromLTWH(
-        size.width * building.$1,
-        skylineBottom - building.$2,
-        size.width * 0.045,
-        building.$2,
-      );
-      canvas.drawRect(rect, skylinePaint);
-      canvas.drawRect(
-        Rect.fromLTWH(rect.left + 3, rect.top + 6, 2, 8),
-        Paint()..color = const Color(0xFFCADCF7),
-      );
-    }
-
-    final blueWave = Path()
-      ..moveTo(0, size.height - 78)
-      ..cubicTo(
-        size.width * 0.24,
-        size.height - 89,
-        size.width * 0.43,
-        size.height - 79,
-        size.width * 0.62,
-        size.height - 57,
-      )
-      ..cubicTo(
-        size.width * 0.78,
-        size.height - 41,
-        size.width * 0.91,
-        size.height - 39,
-        size.width,
-        size.height - 45,
-      )
-      ..lineTo(size.width, size.height - 28)
-      ..cubicTo(
-        size.width * 0.71,
-        size.height - 16,
-        size.width * 0.34,
-        size.height - 29,
-        0,
-        size.height - 34,
-      )
-      ..close();
-    canvas.drawPath(blueWave, Paint()..color = WargaColors.primary);
-
-    final yellowWave = Path()
-      ..moveTo(size.width * 0.4, size.height - 64)
-      ..cubicTo(
-        size.width * 0.58,
-        size.height - 58,
-        size.width * 0.73,
-        size.height - 40,
-        size.width,
-        size.height - 51,
-      )
-      ..lineTo(size.width, size.height - 29)
-      ..cubicTo(
-        size.width * 0.74,
-        size.height - 16,
-        size.width * 0.58,
-        size.height - 33,
-        size.width * 0.4,
-        size.height - 36,
-      )
-      ..close();
-    canvas.drawPath(yellowWave, Paint()..color = WargaColors.accent);
-  }
-
-  @override
-  bool shouldRepaint(covariant _ProfileHeaderPainter oldDelegate) => false;
 }
