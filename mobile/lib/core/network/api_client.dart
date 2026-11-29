@@ -49,6 +49,17 @@ class ApiClient {
     return _handleResponse(response);
   }
 
+  Future<Map<String, dynamic>> put(
+    String path,
+    Map<String, dynamic> body,
+  ) async {
+    final response = await http
+        .put(_url(path), headers: await _headers(), body: jsonEncode(body))
+        .timeout(const Duration(seconds: 25));
+
+    return _handleResponse(response);
+  }
+
   Future<Map<String, dynamic>> postMultipart(
     String path, {
     required Map<String, String> fields,
@@ -67,7 +78,9 @@ class ApiClient {
     }
     request.fields.addAll(fields);
     for (final file in files) {
-      request.files.add(await http.MultipartFile.fromPath(file.key, file.value));
+      request.files.add(
+        await http.MultipartFile.fromPath(file.key, file.value),
+      );
     }
     final streamed = await request.send().timeout(const Duration(seconds: 60));
     final response = await http.Response.fromStream(streamed);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/warga_colors.dart';
+import '../../../../core/network/api_client.dart';
 import '../../../../shared/widgets/warga_bottom_nav.dart';
 import '../../../auth/domain/entities/auth_user.dart';
 import '../../../auth/presentation/providers/auth_controller.dart';
@@ -18,11 +19,13 @@ class WargaShellPage extends StatefulWidget {
     required this.deps,
     required this.authController,
     required this.user,
+    required this.apiClient,
   });
 
   final ReportsDependencies deps;
   final AuthController authController;
   final AuthUser user;
+  final ApiClient apiClient;
 
   @override
   State<WargaShellPage> createState() => _WargaShellPageState();
@@ -100,7 +103,12 @@ class _WargaShellPageState extends State<WargaShellPage> {
             onCreateReport: _openCreate,
           ),
           const SizedBox.shrink(),
-          ProfilePage(user: widget.user, onLogout: _logout),
+          ProfilePage(
+            user: widget.user,
+            apiClient: widget.apiClient,
+            onProfileUpdated: widget.authController.updateCurrentUser,
+            onLogout: _logout,
+          ),
         ],
       ),
       bottomNavigationBar: WargaBottomNav(currentIndex: _index, onTap: _onTap),

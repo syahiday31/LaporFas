@@ -202,6 +202,7 @@ void main() {
           deps: deps,
           authController: auth,
           user: auth.currentUser!,
+          apiClient: ApiClient(TokenStorage()),
         ),
       ),
     );
@@ -262,6 +263,7 @@ void main() {
           deps: deps,
           authController: auth,
           user: auth.currentUser!,
+          apiClient: ApiClient(TokenStorage()),
         ),
       ),
     );
@@ -315,6 +317,7 @@ void main() {
           deps: deps,
           authController: auth,
           user: auth.currentUser!,
+          apiClient: ApiClient(TokenStorage()),
         ),
       ),
     );
@@ -360,6 +363,7 @@ void main() {
           deps: deps,
           authController: auth,
           user: auth.currentUser!,
+          apiClient: ApiClient(TokenStorage()),
         ),
       ),
     );

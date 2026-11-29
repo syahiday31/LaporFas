@@ -2,20 +2,53 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
+import '../../../../core/network/api_client.dart';
 import '../../../../shared/widgets/warga_buttons.dart';
 import '../../../auth/domain/entities/auth_user.dart';
 import 'edit_profile_page.dart';
 import '../widgets/profile_header.dart';
 
-class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key, required this.user, required this.onLogout});
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({
+    super.key,
+    required this.user,
+    required this.apiClient,
+    required this.onProfileUpdated,
+    required this.onLogout,
+  });
 
   final AuthUser user;
+  final ApiClient apiClient;
+  final void Function(AuthUser user) onProfileUpdated;
   final Future<void> Function() onLogout;
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  late AuthUser _user = widget.user;
+
+  Future<void> _editProfile() async {
+    final updatedUser = await Navigator.of(context).push<AuthUser>(
+      MaterialPageRoute<AuthUser>(
+        builder: (_) =>
+            EditProfilePage(user: _user, apiClient: widget.apiClient),
+      ),
+    );
+    if (!mounted || updatedUser == null) return;
+
+    setState(() => _user = updatedUser);
+    widget.onProfileUpdated(updatedUser);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Profil berhasil diperbarui.')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final safeTop = MediaQuery.paddingOf(context).top;
+    final isAdmin = _user.role.toLowerCase() == 'admin';
 
     return Container(
       color: WargaColors.background,
@@ -34,21 +67,26 @@ class ProfilePage extends StatelessWidget {
               ),
             ),
             Text(
-              user.fullName,
+              _user.fullName,
               textAlign: TextAlign.center,
               style: WargaTextStyles.screenTitle.copyWith(fontSize: 22),
             ),
             const SizedBox(height: 8),
             Container(
+              key: const ValueKey('profile-role-badge'),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
               decoration: BoxDecoration(
-                color: const Color(0xFFEAF1FC),
+                color: isAdmin
+                    ? WargaColors.statusRejectedBg
+                    : const Color(0xFFEAF1FC),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                'Warga',
+                isAdmin ? 'Admin' : 'Warga',
                 style: WargaTextStyles.body.copyWith(
-                  color: WargaColors.primaryDark,
+                  color: isAdmin
+                      ? WargaColors.statusRejectedFg
+                      : WargaColors.primaryDark,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -67,19 +105,19 @@ class ProfilePage extends StatelessWidget {
                   _ProfileDetail(
                     icon: Icons.person_outline_rounded,
                     label: 'Nama Lengkap',
-                    value: user.fullName,
+                    value: _user.fullName,
                   ),
                   const Divider(height: 1, color: WargaColors.divider),
                   _ProfileDetail(
                     icon: Icons.email_outlined,
                     label: 'Email',
-                    value: user.email,
+                    value: _user.email,
                   ),
                   const Divider(height: 1, color: WargaColors.divider),
                   _ProfileDetail(
                     icon: Icons.phone_outlined,
                     label: 'Nomor Telepon',
-                    value: user.phone,
+                    value: _user.phone,
                   ),
                 ],
               ),
@@ -89,13 +127,7 @@ class ProfilePage extends StatelessWidget {
               child: WargaPrimaryButton(
                 label: 'Edit Profil',
                 icon: Icons.edit_outlined,
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => EditProfilePage(user: user),
-                    ),
-                  );
-                },
+                onPressed: _editProfile,
               ),
             ),
             Padding(
@@ -103,7 +135,7 @@ class ProfilePage extends StatelessWidget {
               child: WargaSecondaryButton(
                 label: 'Keluar',
                 icon: Icons.logout_rounded,
-                onPressed: () async => onLogout(),
+                onPressed: () async => widget.onLogout(),
               ),
             ),
           ],

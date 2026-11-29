@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -163,7 +164,10 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _googleLogin() async {
-    if (ApiConfig.googleServerClientId.isEmpty) {
+    final clientId = kIsWeb
+        ? ApiConfig.googleWebClientId
+        : ApiConfig.googleServerClientId;
+    if (clientId.isEmpty) {
       _message('Google Client ID belum dikonfigurasi.');
       return;
     }

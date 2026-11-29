@@ -13,6 +13,11 @@ class AuthController extends ChangeNotifier {
 
   bool isLoading = false;
 
+  void updateCurrentUser(AuthUser user) {
+    currentUser = user;
+    notifyListeners();
+  }
+
   Future<void> restoreSession() async {
     if (!await repository.hasToken()) return;
 
