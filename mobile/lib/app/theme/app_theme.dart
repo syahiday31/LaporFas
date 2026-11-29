@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   static const primary = Color(0xFF286BCC);
@@ -17,8 +16,6 @@ class AppTheme {
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-    textTheme: ThemeData.light().textTheme.apply(
-      fontFamily: GoogleFonts.poppins().fontFamily,
-    ),
+    fontFamily: 'PlusJakartaSans',
   );
 }
