@@ -61,6 +61,12 @@ class ReportResource extends JsonResource
         ];
 
         if ($this->isDetail) {
+            $data['reporter'] = [
+                'full_name' => $this->reporter?->full_name,
+                'phone' => $this->reporter?->phone,
+                'email' => $this->reporter?->user?->email,
+            ];
+
             $buktiPenanganan = $this->attachments
                 ->where('attachment_type', 'bukti_penanganan')
                 ->sortBy('created_at')

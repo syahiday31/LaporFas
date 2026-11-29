@@ -66,6 +66,9 @@ class Report {
   final List<StatusHistoryEntry> statusHistory;
   final String? rejectionReason;
   final String? completionNote;
+  final String? reporterName;
+  final String? reporterPhone;
+  final String? reporterEmail;
 
   const Report({
     required this.id,
@@ -84,6 +87,9 @@ class Report {
     this.statusHistory = const [],
     this.rejectionReason,
     this.completionNote,
+    this.reporterName,
+    this.reporterPhone,
+    this.reporterEmail,
   });
 
   factory Report.fromJson(Map<String, dynamic> json) {
@@ -99,6 +105,9 @@ class Report {
     final historyJson = json['status_history'] is List
         ? json['status_history'] as List
         : const [];
+    final reporterJson = json['reporter'] is Map
+        ? Map<String, dynamic>.from(json['reporter'] as Map)
+        : const <String, dynamic>{};
 
     DateTime parseDate(dynamic value) {
       final parsed = DateTime.tryParse(value?.toString() ?? '');
@@ -134,6 +143,9 @@ class Report {
           .toList(),
       rejectionReason: json['rejection_reason']?.toString(),
       completionNote: json['completion_note']?.toString(),
+      reporterName: reporterJson['full_name']?.toString(),
+      reporterPhone: reporterJson['phone']?.toString(),
+      reporterEmail: reporterJson['email']?.toString(),
     );
   }
 }

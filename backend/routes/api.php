@@ -47,6 +47,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/categories', [CategoryController::class, 'index']);
     Route::get('/reports', [ReportController::class, 'index']);
     Route::get('/reports/{report}', [ReportController::class, 'show']);
+    Route::get('/admin/reports', [ReportController::class, 'adminIndex']);
+    Route::get('/admin/reports/{report}', [ReportController::class, 'adminShow']);
+    Route::put('/admin/reports/{report}/status', [ReportController::class, 'adminUpdateStatus']);
+    Route::post('/admin/reports/{report}/complete', [ReportController::class, 'adminComplete']);
     Route::post('/reports', [ReportController::class, 'store']);
 });
 

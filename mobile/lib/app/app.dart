@@ -7,6 +7,7 @@ import '../features/auth/presentation/providers/auth_controller.dart';
 import '../core/network/api_client.dart';
 import '../features/auth/domain/entities/auth_user.dart';
 import '../features/reports/presentation/pages/warga_gate.dart';
+import '../features/admin/presentation/pages/admin_page.dart';
 
 class LaporFasApp extends StatelessWidget {
   const LaporFasApp({
@@ -34,6 +35,13 @@ class LaporFasApp extends StatelessWidget {
             controller: controller,
             user: user,
             apiClient: apiClient,
+          );
+        }
+        if (user.role == 'admin') {
+          return AdminPage(
+            key: ValueKey(user.id),
+            apiClient: apiClient,
+            onLogout: controller.logout,
           );
         }
         return HomePage(controller: controller, user: user);
