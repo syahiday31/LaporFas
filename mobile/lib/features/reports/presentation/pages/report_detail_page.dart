@@ -181,20 +181,25 @@ class _ReportDetailPageState extends State<ReportDetailPage> {
                     const SizedBox(height: 8),
                     Text(displayAddress, style: WargaTextStyles.body),
                     const SizedBox(height: 12),
-                    Text(report.description, style: WargaTextStyles.body),
-                    if (report.status == ReportStatus.ditolak) ...[
+                    // Deskripsi hanya tampil saat laporan belum selesai/ditolak
+                    if (report.status == ReportStatus.menungguVerifikasi ||
+                        report.status == ReportStatus.diproses) ...[
+                      Text(report.description, style: WargaTextStyles.body),
                       const SizedBox(height: 12),
-                      RejectionNoticeBox(
-                        reason: _controller.rejectionReason,
-                        onCreateReport: widget.onCreateReport,
-                      ),
                     ],
                     if (report.status == ReportStatus.selesai) ...[
-                      const SizedBox(height: 12),
                       CompletionResultBox(
                         note: _controller.completionNote,
                         photos: _controller.completionPhotos,
                       ),
+                      const SizedBox(height: 12),
+                    ],
+                    if (report.status == ReportStatus.ditolak) ...[
+                      RejectionNoticeBox(
+                        reason: _controller.rejectionReason,
+                        onCreateReport: widget.onCreateReport,
+                      ),
+                      const SizedBox(height: 12),
                     ],
                     const SizedBox(height: 12),
                     Text(

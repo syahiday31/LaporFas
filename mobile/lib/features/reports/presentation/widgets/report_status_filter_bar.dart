@@ -24,18 +24,21 @@ class ReportStatusFilterBar extends StatelessWidget {
       (label: 'Ditolak', value: ReportStatus.ditolak),
     ];
 
-    return Padding(
+    // Scroll horizontal agar chip tampil compact satu baris sesuai desain target
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (final option in options)
+          for (final option in options) ...[
             _FilterChip(
               label: option.label,
               selected: selected == option.value,
               onTap: () => onSelected(option.value),
             ),
+            const SizedBox(width: 8),
+          ],
         ],
       ),
     );
@@ -72,19 +75,15 @@ class _FilterChip extends StatelessWidget {
                 ? null
                 : Border.all(color: WargaColors.divider, width: 1),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                label,
-                style: WargaTextStyles.body.copyWith(
-                  fontSize: 13,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                  color: selected ? Colors.white : WargaColors.textDark,
-                ),
+          child: Center(
+            child: Text(
+              label,
+              style: WargaTextStyles.body.copyWith(
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                color: selected ? Colors.white : WargaColors.textDark,
               ),
-            ],
+            ),
           ),
         ),
       ),

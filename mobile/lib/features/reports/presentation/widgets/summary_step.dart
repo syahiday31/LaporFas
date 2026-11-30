@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
@@ -59,19 +60,27 @@ class SummaryStep extends StatelessWidget {
                         builder: (_) {
                           final name = controller.selectedCategory!.name;
                           final asset = categoryAssetForCategory(name);
-                          return asset == null
-                              ? Icon(
-                                  iconForCategory(name),
-                                  color: WargaColors.primaryDark,
-                                )
-                              : Image.asset(
-                                  asset,
-                                  fit: BoxFit.contain,
-                                  errorBuilder: (_, _, _) => Icon(
-                                    iconForCategory(name),
-                                    color: WargaColors.primaryDark,
-                                  ),
-                                );
+                          if (asset == null) {
+                            return Icon(
+                              iconForCategory(name),
+                              color: WargaColors.primaryDark,
+                            );
+                          }
+                          // SVG (mis. lampu_jalan_mati.svg) harus pakai SvgPicture
+                          if (asset.endsWith('.svg')) {
+                            return SvgPicture.asset(
+                              asset,
+                              fit: BoxFit.contain,
+                            );
+                          }
+                          return Image.asset(
+                            asset,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) => Icon(
+                              iconForCategory(name),
+                              color: WargaColors.primaryDark,
+                            ),
+                          );
                         },
                       ),
                     ),
