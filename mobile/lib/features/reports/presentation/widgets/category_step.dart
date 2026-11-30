@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
@@ -80,7 +81,8 @@ class CategoryStep extends StatelessWidget {
                   child: Stack(
                     children: [
                       Container(
-                        constraints: const BoxConstraints(minHeight: 100),
+                        width: double.infinity,
+                        height: double.infinity,
                         decoration: BoxDecoration(
                           color: selected
                               ? const Color(0xFFEAF1FF)
@@ -97,14 +99,20 @@ class CategoryStep extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             SizedBox(
-                              width: 64,
-                              height: 64,
+                              width: 60,
+                              height: 60,
                               child: Builder(
                                 builder: (_) {
                                   final asset = categoryAssetForCategory(
                                     category.name,
                                   );
                                   if (asset != null) {
+                                    if (asset.endsWith('.svg')) {
+                                      return SvgPicture.asset(
+                                        asset,
+                                        fit: BoxFit.contain,
+                                      );
+                                    }
                                     return Image.asset(
                                       asset,
                                       fit: BoxFit.contain,
@@ -115,18 +123,10 @@ class CategoryStep extends StatelessWidget {
                                       ),
                                     );
                                   }
-                                  return Container(
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: WargaColors.primary.withValues(
-                                        alpha: 0.08,
-                                      ),
-                                    ),
-                                    child: Icon(
-                                      iconForCategory(category.name),
-                                      size: 40,
-                                      color: WargaColors.primaryDark,
-                                    ),
+                                  return Icon(
+                                    iconForCategory(category.name),
+                                    size: 44,
+                                    color: const Color(0xFF64748B),
                                   );
                                 },
                               ),

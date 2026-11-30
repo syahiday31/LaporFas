@@ -10,7 +10,7 @@ class WargaHeaderWave extends StatelessWidget {
     return IgnorePointer(
       child: ExcludeSemantics(
         child: CustomPaint(
-          size: const Size(220, 110),
+          size: const Size(260, 105),
           painter: _WargaHeaderWavePainter(),
         ),
       ),
@@ -21,39 +21,51 @@ class WargaHeaderWave extends StatelessWidget {
 class _WargaHeaderWavePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final blue = Path()
-      ..moveTo(0, 15)
-      ..cubicTo(
-        size.width * 0.24,
-        0,
-        size.width * 0.55,
-        10,
-        size.width * 0.72,
-        28,
-      )
-      ..cubicTo(size.width * 0.84, 40, size.width * 0.92, 58, size.width, 62)
-      ..lineTo(size.width, 0)
-      ..lineTo(0, 0)
-      ..close();
-
-    canvas.drawPath(blue, Paint()..color = WargaColors.primary);
-
     final yellow = Path()
-      ..moveTo(size.width * 0.12, 0)
+      ..moveTo(size.width * 0.14, 0)
       ..cubicTo(
-        size.width * 0.3,
-        0,
-        size.width * 0.58,
-        35,
+        size.width * 0.36,
+        size.height * 0.14,
+        size.width * 0.56,
+        size.height * 0.52,
         size.width * 0.78,
-        34,
+        size.height * 0.68,
       )
-      ..cubicTo(size.width * 0.88, 34, size.width * 0.95, 26, size.width, 22)
+      ..cubicTo(
+        size.width * 0.88,
+        size.height * 0.76,
+        size.width * 0.95,
+        size.height * 0.86,
+        size.width,
+        size.height * 0.92,
+      )
       ..lineTo(size.width, 0)
-      ..lineTo(size.width * 0.12, 0)
       ..close();
 
     canvas.drawPath(yellow, Paint()..color = WargaColors.accent);
+
+    final blue = Path()
+      ..moveTo(size.width * 0.30, 0)
+      ..cubicTo(
+        size.width * 0.48,
+        size.height * 0.12,
+        size.width * 0.64,
+        size.height * 0.38,
+        size.width * 0.82,
+        size.height * 0.48,
+      )
+      ..cubicTo(
+        size.width * 0.90,
+        size.height * 0.53,
+        size.width * 0.96,
+        size.height * 0.58,
+        size.width,
+        size.height * 0.62,
+      )
+      ..lineTo(size.width, 0)
+      ..close();
+
+    canvas.drawPath(blue, Paint()..color = WargaColors.primary);
   }
 
   @override

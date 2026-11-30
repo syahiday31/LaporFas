@@ -62,27 +62,29 @@ class _FilterChip extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Container(
-            height: 36,
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: selected ? WargaColors.primary : WargaColors.surface,
-              borderRadius: BorderRadius.circular(18),
-              border: selected
-                  ? null
-                  : Border.all(color: WargaColors.divider, width: 1),
-            ),
-            child: Text(
-              label,
-              style: WargaTextStyles.body.copyWith(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : WargaColors.textDark,
+        child: Container(
+          height: 34,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: selected ? WargaColors.primary : WargaColors.surface,
+            borderRadius: BorderRadius.circular(17),
+            border: selected
+                ? null
+                : Border.all(color: WargaColors.divider, width: 1),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                label,
+                style: WargaTextStyles.body.copyWith(
+                  fontSize: 13,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                  color: selected ? Colors.white : WargaColors.textDark,
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),

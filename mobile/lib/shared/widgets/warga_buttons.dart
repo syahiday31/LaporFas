@@ -12,6 +12,7 @@ class WargaPrimaryButton extends StatelessWidget {
     this.loading = false,
     this.icon,
     this.loadingLabel,
+    this.borderRadius = 12,
   });
 
   final String label;
@@ -19,6 +20,7 @@ class WargaPrimaryButton extends StatelessWidget {
   final bool loading;
   final IconData? icon;
   final String? loadingLabel;
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,7 @@ class WargaPrimaryButton extends StatelessWidget {
               ),
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(borderRadius),
               ),
             ).copyWith(
               overlayColor: WidgetStateProperty.resolveWith((states) {
@@ -112,11 +114,13 @@ class WargaSecondaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.borderRadius = 12,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final double borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -131,7 +135,7 @@ class WargaSecondaryButton extends StatelessWidget {
           elevation: 0,
           side: const BorderSide(color: WargaColors.primary, width: 1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(borderRadius),
           ),
         ),
         child: _buildContent(),

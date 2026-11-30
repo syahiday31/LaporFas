@@ -42,6 +42,7 @@ class ReportStepActions extends StatelessWidget {
                 child: WargaSecondaryButton(
                   label: 'Kembali',
                   onPressed: backEnabled ? onBack : null,
+                  borderRadius: 24,
                 ),
               ),
               const SizedBox(width: 12),
@@ -51,6 +52,7 @@ class ReportStepActions extends StatelessWidget {
                   onPressed: onNext,
                   loading: nextLoading,
                   loadingLabel: nextLoadingLabel,
+                  borderRadius: 24,
                 ),
               ),
             ],

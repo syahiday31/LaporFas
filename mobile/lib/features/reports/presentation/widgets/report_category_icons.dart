@@ -5,7 +5,7 @@ String? categoryAssetForCategory(String name) {
     case 'jalan berlubang':
       return 'assets/images/category_road.png';
     case 'lampu jalan mati':
-      return 'assets/images/category_lamp.png';
+      return 'assets/images/lampu_jalan_mati.svg';
     case 'drainase tersumbat':
       return 'assets/images/category_drainage.png';
     case 'rambu rusak':

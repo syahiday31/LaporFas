@@ -78,6 +78,7 @@ flutter:
     - assets/images/category_drainage.png
     - assets/images/category_sign.png
     - assets/images/category_park.png
+    - assets/images/lampu_jalan_mati.svg
     - assets/images/loginpage_material.svg
     - assets/images/loginpage_city.svg
     - assets/images/registerpage_material.svg
