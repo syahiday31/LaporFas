@@ -63,7 +63,7 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      currentUser = await repository.register(
+      await repository.register(
         fullName: fullName,
         email: email,
         phone: phone,

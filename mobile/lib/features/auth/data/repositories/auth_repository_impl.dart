@@ -35,7 +35,7 @@ class AuthRepositoryImpl implements AuthRepository {
       confirmation: confirmation,
     );
 
-    return _saveSession(response);
+    return AuthUser.fromApiResponse(response);
   }
 
   @override

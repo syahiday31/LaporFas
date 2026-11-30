@@ -83,17 +83,22 @@ class GoogleAuthController extends Controller
             return $this->createSession($user);
         }
 
-        // 4. Jangan otomatis menghubungkan akun lama
-        // hanya karena alamat email terlihat sama.
-        $existingUser = User::where('email', $email)->first();
+        // Google has verified ownership of this email, so link the existing account.
+        $existingUser = User::whereRaw('LOWER(email) = ?', [$email])->first();
 
         if ($existingUser) {
-            return response()->json([
-                'success' => false,
-                'code' => 'EMAIL_ALREADY_REGISTERED',
-                'message' => 'Email sudah memiliki akun. '
-                    . 'Silakan masuk menggunakan metode login sebelumnya.',
-            ], 409);
+            if ($existingUser->google_id && $existingUser->google_id !== $googleId) {
+                return response()->json([
+                    'success' => false,
+                    'code' => 'EMAIL_ALREADY_REGISTERED',
+                    'message' => 'Email sudah terhubung dengan akun Google lain.',
+                ], 409);
+            }
+
+            $existingUser->google_id = $googleId;
+            $existingUser->save();
+
+            return $this->createSession($existingUser);
         }
 
         // 5. Akun baru memerlukan nomor telepon dan persetujuan.
