@@ -73,11 +73,11 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/logo_laporfas.svg
-    - assets/images/jalan_berlubang.svg
-    - assets/images/lampu_jalan_mati.svg
-    - assets/images/drainase_tersumbat.svg
-    - assets/images/rambu_rusak.svg
-    - assets/images/fasilitas_taman.svg
+    - assets/images/category_road.png
+    - assets/images/category_lamp.png
+    - assets/images/category_drainage.png
+    - assets/images/category_sign.png
+    - assets/images/category_park.png
     - assets/images/loginpage_material.svg
     - assets/images/loginpage_city.svg
     - assets/images/registerpage_material.svg

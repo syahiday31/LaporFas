@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 String? categoryAssetForCategory(String name) {
   switch (name.toLowerCase()) {
     case 'jalan berlubang':
-      return 'assets/images/jalan_berlubang.svg';
+      return 'assets/images/category_road.png';
     case 'lampu jalan mati':
-      return 'assets/images/lampu_jalan_mati.svg';
+      return 'assets/images/category_lamp.png';
     case 'drainase tersumbat':
-      return 'assets/images/drainase_tersumbat.svg';
+      return 'assets/images/category_drainage.png';
     case 'rambu rusak':
-      return 'assets/images/rambu_rusak.svg';
+      return 'assets/images/category_sign.png';
     case 'fasilitas taman':
-      return 'assets/images/fasilitas_taman.svg';
+      return 'assets/images/category_park.png';
     default:
       return null;
   }

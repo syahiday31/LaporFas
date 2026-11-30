@@ -24,19 +24,18 @@ class ReportStatusFilterBar extends StatelessWidget {
       (label: 'Ditolak', value: ReportStatus.ditolak),
     ];
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
         children: [
-          for (var index = 0; index < options.length; index++) ...[
-            if (index > 0) const SizedBox(width: 8),
+          for (final option in options)
             _FilterChip(
-              label: options[index].label,
-              selected: selected == options[index].value,
-              onTap: () => onSelected(options[index].value),
+              label: option.label,
+              selected: selected == option.value,
+              onTap: () => onSelected(option.value),
             ),
-          ],
         ],
       ),
     );

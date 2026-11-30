@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
@@ -58,21 +57,21 @@ class SummaryStep extends StatelessWidget {
                       ),
                       child: Builder(
                         builder: (_) {
-                          final asset = categoryAssetForCategory(
-                            controller.selectedCategory!.name,
-                          );
-                          if (asset != null) {
-                            return SvgPicture.asset(
-                              asset,
-                              width: 32,
-                              height: 32,
-                              fit: BoxFit.contain,
-                            );
-                          }
-                          return Icon(
-                            iconForCategory(controller.selectedCategory!.name),
-                            color: WargaColors.primaryDark,
-                          );
+                          final name = controller.selectedCategory!.name;
+                          final asset = categoryAssetForCategory(name);
+                          return asset == null
+                              ? Icon(
+                                  iconForCategory(name),
+                                  color: WargaColors.primaryDark,
+                                )
+                              : Image.asset(
+                                  asset,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (_, _, _) => Icon(
+                                    iconForCategory(name),
+                                    color: WargaColors.primaryDark,
+                                  ),
+                                );
                         },
                       ),
                     ),
