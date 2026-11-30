@@ -104,13 +104,29 @@ void main() {
     );
     await controller.init();
     expect(controller.categoriesStatus, CategoriesStatus.error);
-    expect(controller.categoriesError, ReportMessages.loadFailed);
+    expect(controller.categoriesError, ReportMessages.categoriesLoadFailed);
 
     reports.error = null;
     reports.categories = categories();
     await controller.loadCategories();
     expect(controller.categoriesStatus, CategoriesStatus.loaded);
   });
+
+  test(
+    'kategori kosong ditampilkan sebagai kondisi error yang jelas',
+    () async {
+      final controller = CreateReportController(
+        reports: FakeReportRepository(),
+        drafts: FakeDraftRepository(),
+        images: FakeImageService(),
+      );
+      await controller.init();
+
+      expect(controller.categories, isEmpty);
+      expect(controller.categoriesStatus, CategoriesStatus.error);
+      expect(controller.categoriesError, ReportMessages.categoriesUnavailable);
+    },
+  );
 
   test('init menerapkan draf dan kategori tidak ditemukan', () async {
     final reports = FakeReportRepository()..categories = categories();

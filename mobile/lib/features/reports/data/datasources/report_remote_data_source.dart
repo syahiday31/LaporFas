@@ -19,7 +19,9 @@ class ReportRemoteDataSource {
     return _guard(() async {
       final response = await client.get('categories');
       final data = response['data'];
-      if (data is! List) return <ReportCategory>[];
+      if (data is! List) {
+        throw const FormatException('Format daftar kategori tidak valid.');
+      }
       return data
           .whereType<Map>()
           .map(

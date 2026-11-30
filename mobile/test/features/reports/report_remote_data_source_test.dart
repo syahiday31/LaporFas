@@ -12,6 +12,9 @@ class FakeApiClient extends ApiClient {
 
   String? lastGetPath;
   Object? getError;
+  Object? categoriesData = [
+    {'id': 'cat-1', 'name': 'Jalan Rusak', 'description': 'Test'},
+  ];
 
   @override
   Future<Map<String, dynamic>> get(String path) async {
@@ -19,11 +22,7 @@ class FakeApiClient extends ApiClient {
     if (getError is SocketException) throw getError!;
     if (getError is ApiException) throw getError!;
     if (path == 'categories') {
-      return {
-        'data': [
-          {'id': 'cat-1', 'name': 'Jalan Rusak', 'description': 'Test'},
-        ],
-      };
+      return {'data': categoriesData};
     }
     return {
       'data': [],
@@ -62,6 +61,12 @@ void main() {
     final dataSource = ReportRemoteDataSource(FakeApiClient());
     final categories = await dataSource.fetchCategories();
     expect(categories.single.name, 'Jalan Rusak');
+  });
+
+  test('fetchCategories rejects an invalid response shape', () async {
+    final api = FakeApiClient()..categoriesData = null;
+    final dataSource = ReportRemoteDataSource(api);
+    await expectLater(dataSource.fetchCategories(), throwsFormatException);
   });
 
   test('SocketException becomes NetworkException', () async {

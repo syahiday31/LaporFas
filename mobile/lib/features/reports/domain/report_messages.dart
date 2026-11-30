@@ -13,6 +13,12 @@ class ReportMessages {
       'Lokasi otomatis tidak tersedia. Geser pin ke lokasi kerusakan.';
   static const String loadFailed =
       'Gagal memuat laporan. Periksa koneksi internetmu.';
+  static const String categoriesLoadFailed =
+      'Kategori gagal dimuat. Periksa koneksi aplikasi ke backend.';
+  static const String categoriesUnavailable =
+      'Kategori belum tersedia. Pastikan kategori sudah ditambahkan di backend.';
+  static const String categoriesResponseInvalid =
+      'Respons kategori dari backend tidak valid.';
   static const String noInternetSaved =
       'Tidak ada koneksi internet. Isianmu tersimpan di perangkat.';
   static const String noInternet = 'Tidak ada koneksi internet.';

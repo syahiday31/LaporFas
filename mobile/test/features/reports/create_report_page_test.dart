@@ -16,17 +16,19 @@ import 'package:mobile/features/reports/reports_dependencies.dart';
 
 class FakeReportRepository implements ReportRepository {
   Object? error;
+  List<ReportCategory> categories = const [
+    ReportCategory(id: '1', name: 'Jalan Berlubang'),
+    ReportCategory(id: '2', name: 'Lampu Jalan Mati'),
+    ReportCategory(id: '3', name: 'Drainase Tersumbat'),
+    ReportCategory(id: '4', name: 'Rambu Rusak'),
+    ReportCategory(id: '5', name: 'Fasilitas Taman'),
+    ReportCategory(id: '6', name: 'Lainnya'),
+  ];
+
   @override
   Future<List<ReportCategory>> getCategories() async {
     if (error != null) throw error!;
-    return const [
-      ReportCategory(id: '1', name: 'Jalan Berlubang'),
-      ReportCategory(id: '2', name: 'Lampu Jalan Mati'),
-      ReportCategory(id: '3', name: 'Drainase Tersumbat'),
-      ReportCategory(id: '4', name: 'Rambu Rusak'),
-      ReportCategory(id: '5', name: 'Fasilitas Taman'),
-      ReportCategory(id: '6', name: 'Lainnya'),
-    ];
+    return categories;
   }
 
   @override
@@ -174,5 +176,42 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(
+      find.text('Kategori gagal dimuat. Periksa koneksi aplikasi ke backend.'),
+      findsOneWidget,
+    );
+    expect(find.text('Coba Lagi'), findsOneWidget);
+  });
+
+  testWidgets('kategori kosong menampilkan petunjuk, bukan layar kosong', (
+    tester,
+  ) async {
+    final reports = FakeReportRepository()..categories = const [];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CreateReportPage(
+          deps: deps(reports: reports, drafts: FakeDraftRepository()),
+          onViewDetail: (_, _) {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Kategori belum tersedia. Pastikan kategori sudah ditambahkan di backend.',
+      ),
+      findsOneWidget,
+    );
+    final lanjut = find.widgetWithText(ElevatedButton, 'Lanjut');
+    expect(tester.widget<ElevatedButton>(lanjut).onPressed, isNull);
+
+    reports.categories = const [
+      ReportCategory(id: '1', name: 'Jalan Berlubang'),
+    ];
+    await tester.tap(find.text('Coba Lagi'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jalan Berlubang'), findsOneWidget);
   });
 }

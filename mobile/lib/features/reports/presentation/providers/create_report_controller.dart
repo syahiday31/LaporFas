@@ -186,7 +186,12 @@ class CreateReportController extends ChangeNotifier {
       final result = await reports.getCategories();
       if (_disposed || requestId != _requestId) return;
       _categories = List.unmodifiable(result);
-      _categoriesStatus = CategoriesStatus.loaded;
+      _categoriesStatus = result.isEmpty
+          ? CategoriesStatus.error
+          : CategoriesStatus.loaded;
+      if (result.isEmpty) {
+        _categoriesError = ReportMessages.categoriesUnavailable;
+      }
       _notify();
       if (_selectedCategory != null) {
         _selectedCategory = _categories.cast<ReportCategory?>().firstWhere(
@@ -461,9 +466,12 @@ class CreateReportController extends ChangeNotifier {
   }
 
   String _messageFor(Object error) {
-    if (error is NetworkException) return ReportMessages.loadFailed;
+    if (error is NetworkException) return ReportMessages.categoriesLoadFailed;
     if (error is ApiException) return error.message;
-    return ReportMessages.loadFailed;
+    if (error is FormatException) {
+      return ReportMessages.categoriesResponseInvalid;
+    }
+    return ReportMessages.categoriesLoadFailed;
   }
 
   void _notify() {
