@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../domain/entities/report.dart';
+import 'report_media_url.dart';
 
 class ReportPhotoGallery extends StatefulWidget {
   const ReportPhotoGallery({super.key, required this.photos});
@@ -86,7 +87,7 @@ class _Photo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.network(
-      url,
+      resolveReportMediaUrl(url),
       fit: BoxFit.cover,
       cacheWidth: 1280,
       loadingBuilder: (_, child, progress) {

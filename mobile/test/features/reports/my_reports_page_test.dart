@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -96,9 +97,51 @@ void main() {
     expect(find.text('Sedang Dikerjakan'), findsWidgets);
     expect(find.text('Selesai'), findsWidgets);
     expect(find.text('Ditolak'), findsWidgets);
+
+    // Pastikan susunan filter 2 chip di atas dan 3 chip di bawah tanpa scroll horizontal.
+    final semuaY = tester.getTopLeft(find.text('Semua')).dy;
+    final menungguY = tester.getTopLeft(find.text('Menunggu Verifikasi').first).dy;
+    final diprosesY = tester.getTopLeft(find.text('Sedang Dikerjakan').first).dy;
+    final selesaiY = tester.getTopLeft(find.text('Selesai').first).dy;
+    final ditolakY = tester.getTopLeft(find.text('Ditolak').first).dy;
+    expect(menungguY, semuaY);
+    expect(diprosesY, greaterThan(semuaY));
+    expect(selesaiY, diprosesY);
+    expect(ditolakY, diprosesY);
+
+    // Kartu tanpa foto menampilkan ilustrasi kategori (termasuk SVG Lampu Jalan Mati).
+    expect(find.byType(SvgPicture), findsOneWidget);
+
     await tester.tap(find.text('Jalan Berlubang'));
     await tester.pump();
     expect(opened?.id, '1');
+  });
+
+  testWidgets('kartu kategori Lainnya menampilkan ikon titik tiga saat tanpa foto', (
+    tester,
+  ) async {
+    final repository = FakeReportRepository()
+      ..result = PagedReports(
+        items: [report('5', 'Lainnya', ReportStatus.menungguVerifikasi)],
+        currentPage: 1,
+        lastPage: 1,
+        total: 1,
+      );
+    final controller = MyReportsController(repository);
+    await controller.load();
+
+    await tester.pumpWidget(
+      app(
+        MyReportsPage(
+          controller: controller,
+          onOpenDetail: (_) {},
+          onCreateReport: () {},
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byIcon(Icons.more_horiz_rounded), findsOneWidget);
   });
 
   testWidgets('kosong menampilkan empty state', (tester) async {
