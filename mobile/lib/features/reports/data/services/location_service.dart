@@ -29,8 +29,11 @@ class LocationService {
       for (final segment in raw.split(',')) {
         final value = segment.trim();
         if (value.isEmpty || _plusCodePattern.hasMatch(value)) continue;
-        final key = value.toLowerCase();
-        if (seen.add(key)) {
+        // Abaikan kode pos di akhir segmen saat cek duplikasi (mis. "West Java 41371" vs "West Java").
+        final dedupKey = value
+            .toLowerCase()
+            .replaceFirst(RegExp(r'\s+\d{4,6}$'), '');
+        if (seen.add(dedupKey)) {
           result.add(value);
         }
       }
