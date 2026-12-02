@@ -153,7 +153,7 @@ class _ReportDetailPageState extends State<ReportDetailPage> {
                   children: [
                     ReportPhotoGallery(
                       photos: report.photos,
-                      fallbackCategoryName: report.category.name,
+                      thumbnailUrl: report.thumbnailUrl,
                     ),
                     const SizedBox(height: 12),
                     Row(

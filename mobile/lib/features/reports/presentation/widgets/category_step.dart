@@ -97,10 +97,18 @@ class CategoryStep extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            CategoryIconVisual(
-                              categoryName: category.name,
-                              size: 60,
-                              iconSize: 44,
+                            Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                color: WargaColors.surface,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: CategoryIconVisual(
+                                categoryName: category.name,
+                                size: 60,
+                                iconSize: 44,
+                              ),
                             ),
                             const SizedBox(height: 6),
                             Padding(

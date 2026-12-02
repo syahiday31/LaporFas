@@ -20,10 +20,11 @@ class ProgressTimeline extends StatelessWidget {
           _TimelineRow(
             step: steps[i],
             index: i,
-            drawLine:
-                i < steps.length - 1 &&
-                steps[i].reached &&
-                steps[i + 1].reached,
+            drawLine: i < steps.length - 1,
+            lineColor:
+                i < steps.length - 1 && steps[i].reached && steps[i + 1].reached
+                ? WargaColors.primary
+                : WargaColors.divider,
           ),
         ],
       ],
@@ -36,11 +37,13 @@ class _TimelineRow extends StatelessWidget {
     required this.step,
     required this.index,
     required this.drawLine,
+    required this.lineColor,
   });
 
   final TimelineStep step;
   final int index;
   final bool drawLine;
+  final Color lineColor;
 
   Color get dotColor {
     if (!step.reached) return const Color(0xFFE3E8F2);
@@ -83,7 +86,11 @@ class _TimelineRow extends StatelessWidget {
                   ),
                   if (drawLine)
                     Expanded(
-                      child: Container(width: 2, color: WargaColors.primary),
+                      child: Container(
+                        key: Key('timeline-line-$index'),
+                        width: 2,
+                        color: lineColor,
+                      ),
                     )
                   else
                     const Expanded(child: SizedBox()),

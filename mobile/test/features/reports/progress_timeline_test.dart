@@ -40,6 +40,14 @@ void main() {
         tester.widget<Container>(find.byKey(Key('timeline-dot-$i')));
     expect((dot(0).decoration as BoxDecoration).color, WargaColors.primary);
     expect((dot(1).decoration as BoxDecoration).color, WargaColors.primary);
+    final completedLine = tester.widget<Container>(
+      find.byKey(const Key('timeline-line-0')),
+    );
+    expect(completedLine.color, WargaColors.primary);
+    final futureLine = tester.widget<Container>(
+      find.byKey(const Key('timeline-line-1')),
+    );
+    expect(futureLine.color, WargaColors.divider);
   });
 
   testWidgets('warna titik diproses/selesai/ditolak', (tester) async {

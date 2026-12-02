@@ -2,18 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../domain/entities/report.dart';
-import 'report_category_icons.dart';
 import 'report_media_url.dart';
 
 class ReportPhotoGallery extends StatefulWidget {
   const ReportPhotoGallery({
     super.key,
     required this.photos,
-    this.fallbackCategoryName,
+    this.thumbnailUrl,
   });
 
   final List<ReportPhoto> photos;
-  final String? fallbackCategoryName;
+  final String? thumbnailUrl;
 
   @override
   State<ReportPhotoGallery> createState() => _ReportPhotoGalleryState();
@@ -24,11 +23,14 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.photos.isEmpty) {
-      return AspectRatio(
-        aspectRatio: 16 / 9,
-        child: _FallbackBox(categoryName: widget.fallbackCategoryName),
-      );
+    final galleryPhotos = widget.photos.isNotEmpty
+        ? widget.photos
+        : widget.thumbnailUrl != null && widget.thumbnailUrl!.trim().isNotEmpty
+        ? [ReportPhoto(id: 'thumbnail', url: widget.thumbnailUrl!)]
+        : const <ReportPhoto>[];
+
+    if (galleryPhotos.isEmpty) {
+      return AspectRatio(aspectRatio: 16 / 9, child: const _FallbackBox());
     }
 
     return Column(
@@ -36,32 +38,26 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
       children: [
         AspectRatio(
           aspectRatio: 16 / 9,
-          child: widget.photos.length == 1
+          child: galleryPhotos.length == 1
               ? ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: _Photo(
-                    url: widget.photos.first.url,
-                    fallbackCategoryName: widget.fallbackCategoryName,
-                  ),
+                  child: _Photo(url: galleryPhotos.first.url),
                 )
               : PageView.builder(
                   onPageChanged: (index) => setState(() => _index = index),
-                  itemCount: widget.photos.length,
+                  itemCount: galleryPhotos.length,
                   itemBuilder: (_, index) => ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: _Photo(
-                      url: widget.photos[index].url,
-                      fallbackCategoryName: widget.fallbackCategoryName,
-                    ),
+                    child: _Photo(url: galleryPhotos[index].url),
                   ),
                 ),
         ),
-        if (widget.photos.length > 1) ...[
+        if (galleryPhotos.length > 1) ...[
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              for (var i = 0; i < widget.photos.length; i++)
+              for (var i = 0; i < galleryPhotos.length; i++)
                 Container(
                   key: Key('photo-dot-$i'),
                   width: 8,
@@ -83,16 +79,15 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
 }
 
 class _Photo extends StatelessWidget {
-  const _Photo({required this.url, this.fallbackCategoryName});
+  const _Photo({required this.url});
 
   final String url;
-  final String? fallbackCategoryName;
 
   @override
   Widget build(BuildContext context) {
     final resolved = resolveReportMediaUrl(url);
     if (resolved.isEmpty) {
-      return _FallbackBox(categoryName: fallbackCategoryName);
+      return const _FallbackBox();
     }
     return Image.network(
       resolved,
@@ -113,16 +108,13 @@ class _Photo extends StatelessWidget {
           ),
         );
       },
-      errorBuilder: (_, _, _) =>
-          _FallbackBox(categoryName: fallbackCategoryName),
+      errorBuilder: (_, _, _) => const _FallbackBox(),
     );
   }
 }
 
 class _FallbackBox extends StatelessWidget {
-  const _FallbackBox({this.categoryName});
-
-  final String? categoryName;
+  const _FallbackBox();
 
   @override
   Widget build(BuildContext context) {
@@ -132,16 +124,10 @@ class _FallbackBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       alignment: Alignment.center,
-      child: categoryName == null
-          ? Icon(
-              Icons.image_outlined,
-              color: WargaColors.textDark.withValues(alpha: 0.4),
-            )
-          : CategoryIconVisual(
-              categoryName: categoryName!,
-              size: 72,
-              iconSize: 48,
-            ),
+      child: Icon(
+        Icons.image_outlined,
+        color: WargaColors.textDark.withValues(alpha: 0.4),
+      ),
     );
   }
 }

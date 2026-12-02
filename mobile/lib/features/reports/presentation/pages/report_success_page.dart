@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
-import '../../../../shared/widgets/city_wave.dart';
 import '../../../../shared/widgets/status_chip.dart';
 import '../../../../shared/widgets/warga_buttons.dart';
 import '../../domain/entities/report.dart';
@@ -38,7 +38,35 @@ class ReportSuccessPage extends StatelessWidget {
             children: [
               const Spacer(),
               const SuccessIllustration(),
-              const CityWave(height: 120),
+              SizedBox(
+                key: const Key('success-city-illustration'),
+                height: 120,
+                width: double.infinity,
+                child: Stack(
+                  children: [
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: 90,
+                      child: SvgPicture.asset(
+                        'assets/images/loginpage_city.svg',
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: 47,
+                      child: SvgPicture.asset(
+                        'assets/images/loginpage_material.svg',
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 12),
               Semantics(
                 header: true,

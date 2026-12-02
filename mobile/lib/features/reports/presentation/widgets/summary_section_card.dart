@@ -41,6 +41,7 @@ class SummarySectionCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: Text(
@@ -52,7 +53,8 @@ class SummarySectionCard extends StatelessWidget {
                   onPressed: onEdit,
                   style: TextButton.styleFrom(
                     minimumSize: const Size(48, 48),
-                    alignment: Alignment.centerRight,
+                    alignment: Alignment.topRight,
+                    padding: EdgeInsets.zero,
                   ),
                   child: Text('Ubah', style: WargaTextStyles.link),
                 ),
