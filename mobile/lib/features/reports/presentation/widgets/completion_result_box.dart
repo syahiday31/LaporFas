@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
 import '../../domain/entities/report.dart';
+import 'report_media_url.dart';
 
 class CompletionResultBox extends StatelessWidget {
   const CompletionResultBox({
@@ -35,7 +36,7 @@ class CompletionResultBox extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Image.network(
-                      photos.first.url,
+                      resolveReportMediaUrl(photos.first.url),
                       width: 88,
                       height: 88,
                       fit: BoxFit.cover,

@@ -2,12 +2,18 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../domain/entities/report.dart';
+import 'report_category_icons.dart';
 import 'report_media_url.dart';
 
 class ReportPhotoGallery extends StatefulWidget {
-  const ReportPhotoGallery({super.key, required this.photos});
+  const ReportPhotoGallery({
+    super.key,
+    required this.photos,
+    this.fallbackCategoryName,
+  });
 
   final List<ReportPhoto> photos;
+  final String? fallbackCategoryName;
 
   @override
   State<ReportPhotoGallery> createState() => _ReportPhotoGalleryState();
@@ -21,16 +27,7 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
     if (widget.photos.isEmpty) {
       return AspectRatio(
         aspectRatio: 16 / 9,
-        child: Container(
-          decoration: BoxDecoration(
-            color: WargaColors.surfaceMuted,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(
-            Icons.image_outlined,
-            color: WargaColors.textDark.withValues(alpha: 0.4),
-          ),
-        ),
+        child: _FallbackBox(categoryName: widget.fallbackCategoryName),
       );
     }
 
@@ -42,14 +39,20 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
           child: widget.photos.length == 1
               ? ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: _Photo(url: widget.photos.first.url),
+                  child: _Photo(
+                    url: widget.photos.first.url,
+                    fallbackCategoryName: widget.fallbackCategoryName,
+                  ),
                 )
               : PageView.builder(
                   onPageChanged: (index) => setState(() => _index = index),
                   itemCount: widget.photos.length,
                   itemBuilder: (_, index) => ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: _Photo(url: widget.photos[index].url),
+                    child: _Photo(
+                      url: widget.photos[index].url,
+                      fallbackCategoryName: widget.fallbackCategoryName,
+                    ),
                   ),
                 ),
         ),
@@ -80,31 +83,65 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
 }
 
 class _Photo extends StatelessWidget {
-  const _Photo({required this.url});
+  const _Photo({required this.url, this.fallbackCategoryName});
 
   final String url;
+  final String? fallbackCategoryName;
 
   @override
   Widget build(BuildContext context) {
+    final resolved = resolveReportMediaUrl(url);
+    if (resolved.isEmpty) {
+      return _FallbackBox(categoryName: fallbackCategoryName);
+    }
     return Image.network(
-      resolveReportMediaUrl(url),
+      resolved,
       fit: BoxFit.cover,
       cacheWidth: 1280,
       loadingBuilder: (_, child, progress) {
         if (progress == null) return child;
-        return _fallback();
+        return Container(
+          color: WargaColors.surfaceMuted,
+          alignment: Alignment.center,
+          child: const SizedBox(
+            width: 24,
+            height: 24,
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: WargaColors.primary,
+            ),
+          ),
+        );
       },
-      errorBuilder: (_, _, _) => _fallback(),
+      errorBuilder: (_, _, _) =>
+          _FallbackBox(categoryName: fallbackCategoryName),
     );
   }
+}
 
-  Widget _fallback() {
+class _FallbackBox extends StatelessWidget {
+  const _FallbackBox({this.categoryName});
+
+  final String? categoryName;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      color: WargaColors.surfaceMuted,
-      child: Icon(
-        Icons.image_outlined,
-        color: WargaColors.textDark.withValues(alpha: 0.4),
+      decoration: BoxDecoration(
+        color: WargaColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(12),
       ),
+      alignment: Alignment.center,
+      child: categoryName == null
+          ? Icon(
+              Icons.image_outlined,
+              color: WargaColors.textDark.withValues(alpha: 0.4),
+            )
+          : CategoryIconVisual(
+              categoryName: categoryName!,
+              size: 72,
+              iconSize: 48,
+            ),
     );
   }
 }

@@ -53,7 +53,7 @@ class SummaryStep extends StatelessWidget {
                       height: 48,
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: WargaColors.primary.withValues(alpha: 0.08),
+                        color: WargaColors.surface,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: CategoryIconVisual(

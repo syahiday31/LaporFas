@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/features/reports/data/services/location_service.dart';
 import 'package:mobile/features/reports/domain/report_messages.dart';
 import 'package:mobile/features/reports/domain/report_rules.dart';
+import 'package:mobile/features/reports/presentation/widgets/report_media_url.dart';
 
 void main() {
   group('ReportRules', () {
@@ -31,6 +33,57 @@ void main() {
     test('isAllowedPhotoName', () {
       expect(ReportRules.isAllowedPhotoName('a.JPG'), isTrue);
       expect(ReportRules.isAllowedPhotoName('a.heic'), isFalse);
+    });
+  });
+
+  group('LocationService.formatPlacemarkParts', () {
+    test('menghapus Plus Code dan duplikasi segmen alamat', () {
+      final formatted = LocationService.formatPlacemarkParts([
+        'M8VQ+V2M, Pasirjengkol, Majalaya, Karawang, West Java 41371, Indonesia',
+        'Pasirjengkol',
+        'Majalaya',
+        'Karawang',
+        'West Java',
+      ]);
+
+      expect(
+        formatted,
+        'Pasirjengkol, Majalaya, Karawang, West Java 41371, Indonesia',
+      );
+    });
+
+    test('tetap mempertahankan nama jalan resmi', () {
+      final formatted = LocationService.formatPlacemarkParts([
+        'Jl. Ahmad Yani No. 12',
+        'Karawang Barat',
+        'Karawang',
+      ]);
+
+      expect(formatted, 'Jl. Ahmad Yani No. 12, Karawang Barat, Karawang');
+    });
+  });
+
+  group('resolveReportMediaUrl', () {
+    test('membiarkan URL publik tetap utuh', () {
+      expect(
+        resolveReportMediaUrl('https://example.com/storage/a.jpg'),
+        'https://example.com/storage/a.jpg',
+      );
+    });
+
+    test('menyesuaikan host dan port lokal ke baseUrl', () {
+      expect(
+        resolveReportMediaUrl('http://localhost/storage/reports/1/foto.jpg'),
+        'http://10.0.2.2:8000/storage/reports/1/foto.jpg',
+      );
+      expect(
+        resolveReportMediaUrl('http://10.0.2.2/storage/reports/1/foto.jpg'),
+        'http://10.0.2.2:8000/storage/reports/1/foto.jpg',
+      );
+      expect(
+        resolveReportMediaUrl('/storage/reports/1/foto.jpg'),
+        'http://10.0.2.2:8000/storage/reports/1/foto.jpg',
+      );
     });
   });
 }
