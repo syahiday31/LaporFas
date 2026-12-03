@@ -5,7 +5,7 @@ import '../../../../app/theme/warga_text_styles.dart';
 import '../../domain/entities/report.dart';
 import 'report_media_url.dart';
 
-class CompletionResultBox extends StatelessWidget {
+class CompletionResultBox extends StatefulWidget {
   const CompletionResultBox({
     super.key,
     required this.note,
@@ -16,7 +16,19 @@ class CompletionResultBox extends StatelessWidget {
   final List<ReportPhoto> photos;
 
   @override
+  State<CompletionResultBox> createState() => _CompletionResultBoxState();
+}
+
+class _CompletionResultBoxState extends State<CompletionResultBox> {
+  bool _showPhoto = true;
+
+  @override
   Widget build(BuildContext context) {
+    final photoUrl = widget.photos.isEmpty
+        ? ''
+        : resolveReportMediaUrl(widget.photos.first.url);
+    final showPhoto = _showPhoto && photoUrl.isNotEmpty;
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -27,7 +39,7 @@ class CompletionResultBox extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (photos.isNotEmpty) ...[
+          if (showPhoto) ...[
             SizedBox(
               width: 88,
               height: 88,
@@ -36,24 +48,23 @@ class CompletionResultBox extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Image.network(
-                      resolveReportMediaUrl(photos.first.url),
+                      photoUrl,
                       width: 88,
                       height: 88,
                       fit: BoxFit.cover,
                       cacheWidth: 176,
                       cacheHeight: 176,
-                      errorBuilder: (_, _, _) => Container(
-                        width: 88,
-                        height: 88,
-                        color: WargaColors.surfaceMuted,
-                        child: Icon(
-                          Icons.image_outlined,
-                          color: WargaColors.textDark.withValues(alpha: 0.4),
-                        ),
-                      ),
+                      errorBuilder: (_, _, _) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (mounted && _showPhoto) {
+                            setState(() => _showPhoto = false);
+                          }
+                        });
+                        return const SizedBox.shrink();
+                      },
                     ),
                   ),
-                  if (photos.length > 1)
+                  if (widget.photos.length > 1)
                     Positioned(
                       right: 4,
                       bottom: 4,
@@ -67,7 +78,7 @@ class CompletionResultBox extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          '+${photos.length - 1}',
+                          '+${widget.photos.length - 1}',
                           style: WargaTextStyles.caption.copyWith(
                             color: Colors.white,
                             fontSize: 11,
@@ -91,10 +102,10 @@ class CompletionResultBox extends StatelessWidget {
                     color: WargaColors.statusDoneFg,
                   ),
                 ),
-                if (note != null && note!.trim().isNotEmpty) ...[
+                if (widget.note != null && widget.note!.trim().isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
-                    note!,
+                    widget.note!,
                     style: WargaTextStyles.body.copyWith(fontSize: 14),
                   ),
                 ],
