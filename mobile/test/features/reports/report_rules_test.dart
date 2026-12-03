@@ -81,6 +81,10 @@ void main() {
         'http://10.0.2.2:8000/storage/reports/1/foto.jpg',
       );
       expect(
+        resolveReportMediaUrl('http://192.168.1.25/storage/reports/1/foto.jpg'),
+        'http://10.0.2.2:8000/storage/reports/1/foto.jpg',
+      );
+      expect(
         resolveReportMediaUrl('/storage/reports/1/foto.jpg'),
         'http://10.0.2.2:8000/storage/reports/1/foto.jpg',
       );

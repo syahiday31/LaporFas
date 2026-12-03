@@ -23,14 +23,14 @@ String resolveReportMediaUrl(String rawUrl) {
   }
 
   final host = parsed.host.toLowerCase();
-  final isLocalHost =
-      host == 'localhost' || host == '127.0.0.1' || host == '::1';
-  final isSameHostMismatch =
-      host == base.host.toLowerCase() &&
-      (parsed.scheme != base.scheme || (!parsed.hasPort && base.hasPort));
+  final isLocalAddress = _isLocalAddress(host);
+  final isMediaOriginMismatch =
+      isLocalAddress &&
+      (host != base.host.toLowerCase() ||
+          parsed.scheme != base.scheme ||
+          parsed.port != base.port);
 
-  if ((isLocalHost && (host != base.host.toLowerCase() || parsed.port != base.port || parsed.scheme != base.scheme)) ||
-      isSameHostMismatch) {
+  if (isMediaOriginMismatch) {
     return parsed
         .replace(
           scheme: base.scheme,
@@ -42,6 +42,32 @@ String resolveReportMediaUrl(String rawUrl) {
   }
 
   return trimmed;
+}
+
+bool _isLocalAddress(String host) {
+  if (host == 'localhost' || host == '::1' || host.endsWith('.local')) {
+    return true;
+  }
+
+  final octets = host.split('.');
+  if (octets.length == 4) {
+    final address = octets.map(int.tryParse).toList();
+    if (address.any((octet) => octet == null || octet < 0 || octet > 255)) {
+      return false;
+    }
+
+    final first = address[0]!;
+    final second = address[1]!;
+    return first == 10 ||
+        first == 127 ||
+        (first == 172 && second >= 16 && second <= 31) ||
+        (first == 192 && second == 168) ||
+        (first == 169 && second == 254);
+  }
+
+  return host.startsWith('fc') ||
+      host.startsWith('fd') ||
+      host.startsWith('fe80:');
 }
 
 String _apiPrefix(String basePath) {
