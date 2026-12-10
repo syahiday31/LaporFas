@@ -2,7 +2,7 @@ name: mobile
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.13.4
+  sdk: ^3.13.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -35,6 +35,19 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.6.0
+  flutter_svg: ^2.5.0
+  google_sign_in: ^7.2.0
+  flutter_secure_storage: ^11.2.0
+  google_fonts: ^9.0.0
+  image_picker: ^1.2.4
+  geolocator: ^14.1.2
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  geocoding: ^5.0.1
+  flutter_image_compress: ^2.5.1
+  shared_preferences: ^2.5.6
+  intl: ^0.20.3
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
@@ -52,15 +65,27 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
+  assets:
+    - assets/images/logo_laporfas.svg
+    - assets/images/category_road.png
+    - assets/images/category_lamp.png
+    - assets/images/category_drainage.png
+    - assets/images/category_sign.png
+    - assets/images/category_park.png
+    - assets/images/lampu_jalan_mati.svg
+    - assets/images/loginpage_material.svg
+    - assets/images/loginpage_city.svg
+    - assets/images/registerpage_material.svg
+    - assets/images/registerpage_city.png
+    - assets/images/forgotpasswordpage_city.svg
+    - assets/legal/terms.txt
+    - assets/legal/privacy.txt
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
@@ -74,11 +99,15 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
   #         style: italic
   #   - family: Trajan Pro
   #     fonts:

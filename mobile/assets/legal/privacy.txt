@@ -1,0 +1,205 @@
+Terakhir diperbarui: [Tanggal, Bulan, Tahun]
+
+1. Pendahuluan
+
+LaporFas menghargai dan berkomitmen untuk melindungi privasi serta data pribadi setiap pengguna aplikasi.
+
+Kebijakan Privasi ini menjelaskan bagaimana [Nama Pengelola] mengumpulkan, menggunakan, menyimpan, mengelola, dan melindungi data pribadi pengguna ketika menggunakan aplikasi LaporFas.
+
+Dengan melakukan pendaftaran atau menggunakan layanan LaporFas, pengguna dianggap telah membaca dan memahami Kebijakan Privasi ini.
+
+Pemrosesan data pribadi dilakukan dengan memperhatikan ketentuan peraturan perundang-undangan Republik Indonesia, khususnya Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+
+2. Identitas Pengelola Data
+
+Pihak yang bertanggung jawab terhadap pengelolaan data pribadi pengguna adalah:
+
+• Nama aplikasi: LaporFas
+• Pengelola: [Nama individu, organisasi, instansi, atau badan hukum]
+• Alamat: [Alamat resmi]
+• Email: [Email resmi]
+• Nomor telepon: [Nomor kontak]
+
+Dalam Kebijakan Privasi ini, pihak tersebut selanjutnya disebut sebagai Pengelola.
+
+3. Data Pribadi yang Dikumpulkan
+
+Untuk menyediakan layanan, LaporFas dapat mengumpulkan beberapa jenis data berikut sesuai dengan fitur yang digunakan pengguna.
+
+A. Data Identitas dan Akun
+
+Data yang diberikan ketika melakukan pendaftaran atau pengelolaan akun, yang dapat meliputi:
+
+1. Nama lengkap.
+2. Alamat email.
+3. Nomor telepon.
+4. Identitas akun pengguna.
+5. Foto profil apabila tersedia dan digunakan.
+6. Informasi lain yang diberikan pengguna melalui profil.
+
+B. Data Autentikasi Google
+
+Apabila pengguna menggunakan fitur Google Sign-In, LaporFas dapat menerima informasi akun dari Google yang diperlukan untuk proses autentikasi, seperti nama, alamat email, foto profil apabila tersedia, dan identitas akun Google.
+
+LaporFas tidak meminta kata sandi akun Google secara langsung melalui formulir aplikasi.
+
+C. Data Laporan
+
+Ketika pengguna mengirimkan laporan, LaporFas dapat memproses:
+
+1. Kategori atau jenis permasalahan fasilitas umum.
+2. Judul dan deskripsi laporan.
+3. Foto atau lampiran yang dikirimkan.
+4. Informasi lokasi fasilitas yang dilaporkan.
+5. Waktu pembuatan dan perubahan laporan.
+6. Status serta riwayat penanganan laporan.
+
+D. Data Lokasi
+
+Apabila pengguna menggunakan fitur lokasi, LaporFas dapat memproses informasi lokasi berupa koordinat atau informasi lokasi lain yang diperlukan untuk menunjukkan posisi fasilitas umum yang dilaporkan.
+
+Akses lokasi dilakukan sesuai fitur dan izin yang diberikan pengguna pada perangkatnya.
+
+LaporFas tidak menggunakan data lokasi untuk pelacakan secara terus-menerus kecuali terdapat fitur terpisah yang secara jelas diinformasikan kepada pengguna dan memperoleh dasar pemrosesan yang sah.
+
+E. Data Teknis
+
+Dalam pengoperasian aplikasi, sistem dapat memproses informasi teknis tertentu, seperti alamat IP, jenis perangkat, sistem operasi, versi aplikasi, waktu akses, serta catatan aktivitas dan kesalahan sistem apabila informasi tersebut dikumpulkan oleh sistem.
+
+4. Tujuan Penggunaan Data Pribadi
+
+Data pribadi pengguna digunakan untuk tujuan berikut:
+
+1. Membuat, mengelola, dan memverifikasi akun pengguna.
+2. Menjalankan proses autentikasi dan keamanan akun.
+3. Menyediakan fitur pelaporan fasilitas umum.
+4. Mencatat dan mengelola laporan yang dikirimkan pengguna.
+5. Memungkinkan pengguna memantau perkembangan laporan.
+6. Menghubungkan laporan dengan administrator atau pihak yang berwenang apabila diperlukan.
+7. Memberikan informasi mengenai perubahan atau perkembangan layanan.
+8. Melakukan pemeliharaan, evaluasi, serta peningkatan kualitas aplikasi.
+9. Mencegah penyalahgunaan layanan dan menjaga keamanan sistem.
+10. Memenuhi kewajiban hukum yang berlaku.
+
+5. Dasar Pemrosesan Data Pribadi
+
+Pengelola memproses data pribadi berdasarkan dasar pemrosesan yang sah sesuai peraturan perundang-undangan, yang dapat mencakup:
+
+1. Persetujuan pengguna untuk tujuan pemrosesan yang memerlukan persetujuan.
+2. Pelaksanaan perjanjian atau penyediaan layanan yang diminta pengguna.
+3. Pemenuhan kewajiban hukum pengelola.
+4. Pelaksanaan tugas untuk kepentingan umum atau pelayanan publik apabila terdapat kewenangan dan dasar hukum yang sesuai.
+5. Kepentingan sah lainnya dengan memperhatikan keseimbangan antara kepentingan pengelola dan hak pengguna.
+
+Pengelola akan menyampaikan informasi mengenai tujuan, jenis data, jangka waktu pemrosesan, dan hak pengguna sesuai ketentuan yang berlaku.
+
+6. Pembagian dan Pengungkapan Data Pribadi
+
+Pengelola tidak menjual data pribadi pengguna kepada pihak lain.
+
+Namun, data pribadi dapat dibagikan secara terbatas apabila diperlukan untuk menjalankan layanan, antara lain kepada:
+
+1. Administrator LaporFas yang memiliki kewenangan dalam mengelola akun dan laporan.
+2. Instansi atau pihak yang berwenang menangani laporan fasilitas umum, apabila diperlukan untuk proses tindak lanjut.
+3. Penyedia layanan teknologi yang membantu operasional aplikasi, seperti autentikasi, penyimpanan, atau infrastruktur server.
+4. Aparat penegak hukum atau pihak berwenang apabila diwajibkan oleh peraturan perundang-undangan.
+
+Setiap pembagian data dilakukan sesuai tujuan yang sah dan dengan memperhatikan prinsip pelindungan data pribadi.
+
+7. Penyimpanan Data dan Masa Retensi
+
+Pengelola menyimpan data pribadi selama data tersebut masih diperlukan untuk:
+
+1. Menyediakan layanan LaporFas.
+2. Mengelola akun pengguna.
+3. Menyimpan dan memproses laporan.
+4. Menyelesaikan proses administrasi atau penanganan laporan.
+5. Memenuhi kewajiban berdasarkan peraturan perundang-undangan.
+
+Data yang tidak lagi diperlukan akan dihapus atau dimusnahkan sesuai dengan ketentuan yang berlaku.
+
+Jangka waktu penyimpanan: [Cantumkan masa retensi untuk data akun, laporan, lampiran, dan catatan sistem sesuai kebijakan penyimpanan yang benar-benar diterapkan.]
+
+8. Keamanan Data Pribadi
+
+Pengelola berupaya melindungi data pribadi pengguna melalui penerapan langkah-langkah administratif, teknis, dan organisasi yang sesuai dengan risiko pemrosesan data.
+
+Langkah pelindungan dapat mencakup:
+
+1. Pembatasan akses data kepada pihak yang memiliki kewenangan.
+2. Pengamanan akses terhadap akun dan sistem.
+3. Perlindungan data selama proses pengiriman dan penyimpanan sesuai kemampuan sistem.
+4. Pemantauan terhadap aktivitas yang berpotensi menimbulkan gangguan keamanan.
+5. Pemeliharaan dan pembaruan sistem secara berkala.
+
+Meskipun pengelola berupaya menjaga keamanan data, tidak ada sistem elektronik yang dapat menjamin keamanan secara mutlak.
+
+9. Hak Pengguna atas Data Pribadi
+
+Pengguna memiliki hak atas data pribadi sesuai ketentuan peraturan perundang-undangan, termasuk:
+
+1. Mendapatkan informasi mengenai identitas pengelola serta tujuan pemrosesan data.
+2. Memperbarui dan memperbaiki data pribadi yang tidak akurat.
+3. Mendapatkan akses dan salinan data pribadi.
+4. Mengakhiri pemrosesan, meminta penghapusan, atau pemusnahan data sesuai ketentuan hukum.
+5. Menarik kembali persetujuan pemrosesan data pribadi.
+6. Meminta penundaan atau pembatasan pemrosesan data.
+7. Mengajukan keberatan terhadap keputusan yang sepenuhnya didasarkan pada pemrosesan otomatis dan berdampak signifikan sesuai ketentuan hukum.
+8. Mengajukan gugatan dan memperoleh ganti rugi apabila terjadi pelanggaran pemrosesan data pribadi sesuai ketentuan peraturan perundang-undangan.
+
+Pelaksanaan hak tersebut dilakukan melalui mekanisme permintaan kepada pengelola.
+
+10. Penghapusan Akun dan Data
+
+Pengguna dapat mengajukan permintaan penghapusan akun dan data pribadi melalui:
+
+Email: [Alamat email permintaan penghapusan data]
+
+Pengelola akan memverifikasi permintaan tersebut dan memprosesnya sesuai ketentuan hukum yang berlaku.
+
+Penghapusan dapat dilakukan dengan memperhatikan kewajiban penyimpanan data, kebutuhan penyelesaian laporan, serta ketentuan hukum yang mengharuskan data tertentu tetap disimpan.
+
+Apabila terdapat data yang masih wajib disimpan, pengelola akan membatasi penggunaannya sesuai tujuan dan kewajiban hukum yang berlaku.
+
+11. Penggunaan Layanan Pihak Ketiga
+
+LaporFas dapat menggunakan layanan pihak ketiga untuk mendukung pengoperasian aplikasi, termasuk layanan autentikasi Google dan penyedia infrastruktur teknologi.
+
+Pihak ketiga tersebut dapat memproses informasi tertentu sesuai dengan fungsi layanan masing-masing dan ketentuan privasi yang berlaku.
+
+Pengelola akan memberikan informasi mengenai penyedia layanan yang relevan, termasuk apabila pemrosesan atau penyimpanan data dilakukan di luar wilayah Indonesia, sesuai ketentuan transfer data pribadi lintas negara.
+
+12. Penanganan Kebocoran Data
+
+Apabila terjadi kegagalan pelindungan data pribadi, pengelola akan melakukan langkah penanganan yang diperlukan sesuai ketentuan peraturan perundang-undangan.
+
+Sesuai Pasal 46 Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, pemberitahuan tertulis mengenai kegagalan pelindungan data pribadi disampaikan kepada subjek data pribadi dan lembaga terkait paling lambat 3 × 24 jam sesuai ketentuan yang berlaku.
+
+Informasi pemberitahuan dapat mencakup jenis data pribadi yang terungkap, waktu dan cara terjadinya insiden, serta langkah penanganan dan pemulihan.
+
+13. Perlindungan Data Anak
+
+LaporFas memperhatikan perlindungan data pribadi anak sesuai peraturan perundang-undangan.
+
+Pemrosesan data pribadi anak hanya dapat dilakukan sesuai ketentuan yang berlaku, termasuk persetujuan orang tua atau wali yang sah apabila dipersyaratkan.
+
+14. Perubahan Kebijakan Privasi
+
+Pengelola dapat memperbarui Kebijakan Privasi ini apabila terdapat perubahan fitur aplikasi, proses pengelolaan data, penyedia layanan, atau peraturan perundang-undangan.
+
+Setiap perubahan akan diinformasikan melalui aplikasi atau saluran komunikasi resmi LaporFas.
+
+Apabila perubahan berdampak terhadap tujuan atau cara pemrosesan data pribadi, pengelola akan menyampaikan pemberitahuan kepada pengguna sesuai ketentuan hukum yang berlaku.
+
+15. Kontak dan Pengaduan Privasi
+
+Apabila pengguna memiliki pertanyaan, permintaan, atau keluhan terkait pemrosesan data pribadi, pengguna dapat menghubungi:
+
+• Pengelola: [Nama pengelola]
+• Email: [Alamat email resmi]
+• Nomor telepon: [Nomor kontak resmi]
+• Alamat: [Alamat pengelola]
+
+Pengelola akan meninjau dan menindaklanjuti permintaan pengguna sesuai ketentuan peraturan perundang-undangan.
+
+Dengan menggunakan aplikasi LaporFas, pengguna menyatakan telah membaca dan memahami Kebijakan Privasi ini.
