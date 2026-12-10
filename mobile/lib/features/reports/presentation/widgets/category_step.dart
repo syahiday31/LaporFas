@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
@@ -98,37 +97,17 @@ class CategoryStep extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            SizedBox(
-                              width: 60,
-                              height: 60,
-                              child: Builder(
-                                builder: (_) {
-                                  final asset = categoryAssetForCategory(
-                                    category.name,
-                                  );
-                                  if (asset != null) {
-                                    if (asset.endsWith('.svg')) {
-                                      return SvgPicture.asset(
-                                        asset,
-                                        fit: BoxFit.contain,
-                                      );
-                                    }
-                                    return Image.asset(
-                                      asset,
-                                      fit: BoxFit.contain,
-                                      errorBuilder: (_, _, _) => Icon(
-                                        iconForCategory(category.name),
-                                        size: 40,
-                                        color: WargaColors.primaryDark,
-                                      ),
-                                    );
-                                  }
-                                  return Icon(
-                                    iconForCategory(category.name),
-                                    size: 44,
-                                    color: const Color(0xFF64748B),
-                                  );
-                                },
+                            Container(
+                              width: 64,
+                              height: 64,
+                              decoration: BoxDecoration(
+                                color: WargaColors.surface,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: CategoryIconVisual(
+                                categoryName: category.name,
+                                size: 60,
+                                iconSize: 44,
                               ),
                             ),
                             const SizedBox(height: 6),

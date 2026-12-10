@@ -5,6 +5,8 @@ import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
 import '../../../../shared/widgets/status_chip.dart';
 import '../../domain/entities/report.dart';
+import 'report_category_icons.dart';
+import 'report_media_url.dart';
 
 class ReportCard extends StatelessWidget {
   const ReportCard({super.key, required this.report, required this.onTap});
@@ -45,7 +47,10 @@ class ReportCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _Photo(url: report.thumbnailUrl),
+                _Photo(
+                  url: report.thumbnailUrl,
+                  categoryName: report.category.name,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -103,13 +108,14 @@ class ReportCard extends StatelessWidget {
 }
 
 class _Photo extends StatelessWidget {
-  const _Photo({required this.url});
+  const _Photo({required this.url, required this.categoryName});
 
   final String? url;
+  final String categoryName;
 
   @override
   Widget build(BuildContext context) {
-    if (url == null || url!.isEmpty) return _fallback();
+    if (url == null || url!.trim().isEmpty) return _fallback();
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
@@ -117,7 +123,7 @@ class _Photo extends StatelessWidget {
         width: 64,
         height: 64,
         child: Image.network(
-          url!,
+          resolveReportMediaUrl(url!),
           fit: BoxFit.cover,
           cacheWidth: 128,
           cacheHeight: 128,
@@ -132,6 +138,7 @@ class _Photo extends StatelessWidget {
   }
 
   Widget _fallback() {
+    // Tampilkan ilustrasi kategori (atau titik tiga untuk Lainnya) saat foto tidak tersedia.
     return Container(
       width: 64,
       height: 64,
@@ -139,9 +146,11 @@ class _Photo extends StatelessWidget {
         color: WargaColors.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Icon(
-        Icons.image_outlined,
-        color: WargaColors.textDark.withValues(alpha: 0.4),
+      alignment: Alignment.center,
+      child: CategoryIconVisual(
+        categoryName: categoryName,
+        size: 48,
+        iconSize: 34,
       ),
     );
   }

@@ -106,6 +106,7 @@ void main() {
     expect(find.text('Deskripsi'), findsOneWidget);
     expect(find.text('Apa yang rusak?'), findsOneWidget);
     expect(find.text('Jalan Berlubang'), findsOneWidget);
+    expect(find.byType(Image), findsNWidgets(4));
 
     final lanjut = find.widgetWithText(ElevatedButton, 'Lanjut');
     expect(tester.widget<ElevatedButton>(lanjut).onPressed, isNull);

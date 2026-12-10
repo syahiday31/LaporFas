@@ -14,6 +14,7 @@ import 'package:mobile/features/reports/domain/repositories/report_draft_reposit
 import 'package:mobile/features/reports/domain/repositories/report_repository.dart';
 import 'package:mobile/features/reports/presentation/providers/create_report_controller.dart';
 import 'package:mobile/features/reports/presentation/widgets/summary_step.dart';
+import 'package:mobile/features/reports/presentation/widgets/summary_section_card.dart';
 
 class _Draft implements ReportDraftRepository {
   @override
@@ -81,6 +82,10 @@ void main() {
     expect(find.text('Lampu Jalan Mati'), findsOneWidget);
     expect(find.text('Jl. Raya Karawang'), findsOneWidget);
     expect(find.text('Lampu mati sudah sepekan dan gelap.'), findsOneWidget);
+    final firstCard = find.byType(SummarySectionCard).first;
+    final cardTop = tester.getTopLeft(firstCard).dy;
+    final titleTop = tester.getTopLeft(find.text('Kategori')).dy;
+    expect(titleTop - cardTop, lessThanOrEqualTo(20));
   });
 
   testWidgets('foto kosong issue dan Ubah berfungsi', (tester) async {

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../../../app/theme/warga_text_styles.dart';
@@ -52,36 +51,16 @@ class SummaryStep extends StatelessWidget {
                     Container(
                       width: 48,
                       height: 48,
+                      padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: WargaColors.primary.withValues(alpha: 0.08),
+                        color: WargaColors.surface,
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Builder(
-                        builder: (_) {
-                          final name = controller.selectedCategory!.name;
-                          final asset = categoryAssetForCategory(name);
-                          if (asset == null) {
-                            return Icon(
-                              iconForCategory(name),
-                              color: WargaColors.primaryDark,
-                            );
-                          }
-                          // SVG (mis. lampu_jalan_mati.svg) harus pakai SvgPicture
-                          if (asset.endsWith('.svg')) {
-                            return SvgPicture.asset(
-                              asset,
-                              fit: BoxFit.contain,
-                            );
-                          }
-                          return Image.asset(
-                            asset,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, _, _) => Icon(
-                              iconForCategory(name),
-                              color: WargaColors.primaryDark,
-                            ),
-                          );
-                        },
+                      child: CategoryIconVisual(
+                        categoryName: controller.selectedCategory!.name,
+                        size: 40,
+                        iconSize: 24,
+                        iconColor: WargaColors.primaryDark,
                       ),
                     ),
                     const SizedBox(width: 12),

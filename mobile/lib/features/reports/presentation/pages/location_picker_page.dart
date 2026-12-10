@@ -287,58 +287,64 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                 ),
                 const SizedBox(height: 8),
                 if (_controller.isGeocoding)
-                  Container(
-                    height: 72,
-                    decoration: BoxDecoration(
-                      color: WargaColors.surface,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: WargaColors.primary),
-                    ),
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _AddressSkeleton(width: 220),
-                        const SizedBox(height: 10),
-                        _AddressSkeleton(width: 140),
-                      ],
+                  SizedBox(
+                    width: double.infinity,
+                    child: Container(
+                      height: 72,
+                      decoration: BoxDecoration(
+                        color: WargaColors.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: WargaColors.primary),
+                      ),
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _AddressSkeleton(width: 220),
+                          const SizedBox(height: 10),
+                          _AddressSkeleton(width: 140),
+                        ],
+                      ),
                     ),
                   )
                 else
-                  TextField(
-                    controller: _addressController,
-                    onChanged: _controller.setAddress,
-                    minLines: 1,
-                    maxLines: 3,
-                    maxLength: 500,
-                    buildCounter: (
-                      context, {
-                      required currentLength,
-                      required isFocused,
-                      required maxLength,
-                    }) => null,
-                    style: WargaTextStyles.body,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: WargaColors.surface,
-                      contentPadding: const EdgeInsets.all(12),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: WargaColors.primary,
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextField(
+                      controller: _addressController,
+                      onChanged: _controller.setAddress,
+                      minLines: 1,
+                      maxLines: 3,
+                      maxLength: 500,
+                      buildCounter: (
+                        context, {
+                        required currentLength,
+                        required isFocused,
+                        required maxLength,
+                      }) => null,
+                      style: WargaTextStyles.body,
+                      decoration: InputDecoration(
+                        filled: true,
+                        fillColor: WargaColors.surface,
+                        contentPadding: const EdgeInsets.all(12),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: WargaColors.primary,
+                          ),
                         ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: WargaColors.primary,
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: WargaColors.primary,
+                          ),
                         ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          color: WargaColors.primary,
-                          width: 2,
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: WargaColors.primary,
+                            width: 2,
+                          ),
                         ),
                       ),
                     ),

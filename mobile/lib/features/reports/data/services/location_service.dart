@@ -13,6 +13,35 @@ class LocationFix {
 }
 
 class LocationService {
+  static final RegExp _plusCodePattern = RegExp(
+    r'^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,4}$',
+    caseSensitive: false,
+  );
+
+  /// Merapikan hasil geocoding dengan membuang Google Plus Code (mis. M8VQ+V2M)
+  /// serta menghapus bagian alamat yang terduplikasi.
+  static String? formatPlacemarkParts(List<String?> rawParts) {
+    final result = <String>[];
+    final seen = <String>{};
+
+    for (final raw in rawParts) {
+      if (raw == null) continue;
+      for (final segment in raw.split(',')) {
+        final value = segment.trim();
+        if (value.isEmpty || _plusCodePattern.hasMatch(value)) continue;
+        // Abaikan kode pos di akhir segmen saat cek duplikasi (mis. "West Java 41371" vs "West Java").
+        final dedupKey = value
+            .toLowerCase()
+            .replaceFirst(RegExp(r'\s+\d{4,6}$'), '');
+        if (seen.add(dedupKey)) {
+          result.add(value);
+        }
+      }
+    }
+
+    return result.isEmpty ? null : result.join(', ');
+  }
+
   Future<LocationPermissionState> checkPermission() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return LocationPermissionState.serviceDisabled;
@@ -50,20 +79,13 @@ class LocationService {
           .timeout(const Duration(seconds: 8));
       if (placemarks.isEmpty) return null;
       final placemark = placemarks.first;
-      final parts = <String?>[
+      return formatPlacemarkParts(<String?>[
         placemark.street,
         placemark.subLocality,
         placemark.locality,
         placemark.subAdministrativeArea,
         placemark.administrativeArea,
-      ];
-      final result = <String>[];
-      for (final part in parts) {
-        final value = part?.trim() ?? '';
-        if (value.isEmpty) continue;
-        if (result.isEmpty || result.last != value) result.add(value);
-      }
-      return result.isEmpty ? null : result.join(', ');
+      ]);
     } catch (_) {
       return null;
     }

@@ -37,6 +37,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Laporan Terkirim!'), findsOneWidget);
+    expect(find.byKey(const Key('success-city-illustration')), findsOneWidget);
     expect(
       find.text('Laporanmu sedang menunggu verifikasi petugas.'),
       findsOneWidget,

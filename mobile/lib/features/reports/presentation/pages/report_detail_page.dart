@@ -151,7 +151,10 @@ class _ReportDetailPageState extends State<ReportDetailPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ReportPhotoGallery(photos: report.photos),
+                    ReportPhotoGallery(
+                      photos: report.photos,
+                      thumbnailUrl: report.thumbnailUrl,
+                    ),
                     const SizedBox(height: 12),
                     Row(
                       children: [

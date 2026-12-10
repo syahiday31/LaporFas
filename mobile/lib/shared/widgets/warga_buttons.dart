@@ -35,10 +35,12 @@ class WargaPrimaryButton extends StatelessWidget {
             ElevatedButton.styleFrom(
               backgroundColor: WargaColors.primary,
               foregroundColor: Colors.white,
-              disabledBackgroundColor: WargaColors.surfaceMuted,
-              disabledForegroundColor: WargaColors.textDark.withValues(
-                alpha: 0.5,
-              ),
+              disabledBackgroundColor: loading
+                  ? WargaColors.primary
+                  : WargaColors.surfaceMuted,
+              disabledForegroundColor: loading
+                  ? Colors.white
+                  : WargaColors.textDark.withValues(alpha: 0.5),
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(borderRadius),

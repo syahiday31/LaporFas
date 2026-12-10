@@ -14,31 +14,52 @@ class ReportStatusFilterBar extends StatelessWidget {
   final ReportStatus? selected;
   final ValueChanged<ReportStatus?> onSelected;
 
+  Widget _buildChip(String label, ReportStatus? value) {
+    return _FilterChip(
+      label: label,
+      selected: selected == value,
+      onTap: () => onSelected(value),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final options = <({String label, ReportStatus? value})>[
-      (label: 'Semua', value: null),
-      (label: 'Menunggu Verifikasi', value: ReportStatus.menungguVerifikasi),
-      (label: 'Sedang Dikerjakan', value: ReportStatus.diproses),
-      (label: 'Selesai', value: ReportStatus.selesai),
-      (label: 'Ditolak', value: ReportStatus.ditolak),
-    ];
-
-    // Scroll horizontal agar chip tampil compact satu baris sesuai desain target
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    // Susunan tetap 2 chip di baris atas dan 3 chip di baris bawah tanpa scroll.
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final option in options) ...[
-            _FilterChip(
-              label: option.label,
-              selected: selected == option.value,
-              onTap: () => onSelected(option.value),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _buildChip('Semua', null),
+                const SizedBox(width: 8),
+                _buildChip(
+                  'Menunggu Verifikasi',
+                  ReportStatus.menungguVerifikasi,
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-          ],
+          ),
+          const SizedBox(height: 8),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _buildChip('Sedang Dikerjakan', ReportStatus.diproses),
+                const SizedBox(width: 8),
+                _buildChip('Selesai', ReportStatus.selesai),
+                const SizedBox(width: 8),
+                _buildChip('Ditolak', ReportStatus.ditolak),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -73,7 +94,7 @@ class _FilterChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(17),
             border: selected
                 ? null
-                : Border.all(color: WargaColors.divider, width: 1),
+                : Border.all(color: const Color(0xFFD5DCEB), width: 1),
           ),
           child: Center(
             child: Text(

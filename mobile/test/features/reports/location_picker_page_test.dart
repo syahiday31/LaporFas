@@ -61,6 +61,7 @@ void main() {
     expect(find.text('Alamat'), findsOneWidget);
     expect(find.text('-6.3015, 107.3376'), findsOneWidget);
     expect(find.text('Konfirmasi Lokasi'), findsOneWidget);
+    expect(tester.getSize(find.byType(TextField)).width, greaterThan(500));
   });
 
   testWidgets('izin denied: Nanti banner, Izinkan locates', (tester) async {

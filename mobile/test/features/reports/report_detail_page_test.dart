@@ -57,6 +57,7 @@ Report report({
   String? completionNote,
   List<ReportPhoto> photos = const [],
   List<ReportPhoto> completionPhotos = const [],
+  String? thumbnailUrl,
 }) {
   return Report(
     id: '1',
@@ -69,6 +70,7 @@ Report report({
     createdAt: DateTime(2026, 11, 12, 10),
     updatedAt: DateTime(2026, 11, 12, 14, 30),
     photosCount: photos.length,
+    thumbnailUrl: thumbnailUrl,
     photos: photos,
     completionPhotos: completionPhotos,
     statusHistory: history,
@@ -133,6 +135,35 @@ void main() {
     expect(find.text('Progress Laporan'), findsOneWidget);
     expect(find.text('Laporan Ditolak'), findsNothing);
     expect(find.text('Hasil Penanganan'), findsNothing);
+  });
+
+  testWidgets('detail memakai thumbnail jika daftar foto detail kosong', (
+    tester,
+  ) async {
+    final initial = report(
+      thumbnailUrl: 'http://localhost:8000/storage/reports/1/photo.jpg',
+      history: [
+        history(
+          ReportStatus.menungguVerifikasi,
+          DateTime(2026, 11, 12, 14, 30),
+          'Laporan diterima sistem',
+        ),
+      ],
+    );
+    final repository = FakeDetailRepository()..detail = initial;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ReportDetailPage(
+          deps: deps(repository),
+          report: initial,
+          onCreateReport: () {},
+          miniMapBuilder: (_, _) => const SizedBox(height: 140),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byType(Image), findsOneWidget);
   });
 
   testWidgets('sedang dikerjakan dan ditolak', (tester) async {

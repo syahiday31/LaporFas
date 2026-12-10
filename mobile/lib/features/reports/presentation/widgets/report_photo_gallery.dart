@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/warga_colors.dart';
 import '../../domain/entities/report.dart';
+import 'report_media_url.dart';
 
 class ReportPhotoGallery extends StatefulWidget {
-  const ReportPhotoGallery({super.key, required this.photos});
+  const ReportPhotoGallery({
+    super.key,
+    required this.photos,
+    this.thumbnailUrl,
+  });
 
   final List<ReportPhoto> photos;
+  final String? thumbnailUrl;
 
   @override
   State<ReportPhotoGallery> createState() => _ReportPhotoGalleryState();
@@ -17,20 +23,14 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.photos.isEmpty) {
-      return AspectRatio(
-        aspectRatio: 16 / 9,
-        child: Container(
-          decoration: BoxDecoration(
-            color: WargaColors.surfaceMuted,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(
-            Icons.image_outlined,
-            color: WargaColors.textDark.withValues(alpha: 0.4),
-          ),
-        ),
-      );
+    final galleryPhotos = widget.photos.isNotEmpty
+        ? widget.photos
+        : widget.thumbnailUrl != null && widget.thumbnailUrl!.trim().isNotEmpty
+        ? [ReportPhoto(id: 'thumbnail', url: widget.thumbnailUrl!)]
+        : const <ReportPhoto>[];
+
+    if (galleryPhotos.isEmpty) {
+      return AspectRatio(aspectRatio: 16 / 9, child: const _FallbackBox());
     }
 
     return Column(
@@ -38,26 +38,26 @@ class _ReportPhotoGalleryState extends State<ReportPhotoGallery> {
       children: [
         AspectRatio(
           aspectRatio: 16 / 9,
-          child: widget.photos.length == 1
+          child: galleryPhotos.length == 1
               ? ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: _Photo(url: widget.photos.first.url),
+                  child: _Photo(url: galleryPhotos.first.url),
                 )
               : PageView.builder(
                   onPageChanged: (index) => setState(() => _index = index),
-                  itemCount: widget.photos.length,
+                  itemCount: galleryPhotos.length,
                   itemBuilder: (_, index) => ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: _Photo(url: widget.photos[index].url),
+                    child: _Photo(url: galleryPhotos[index].url),
                   ),
                 ),
         ),
-        if (widget.photos.length > 1) ...[
+        if (galleryPhotos.length > 1) ...[
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              for (var i = 0; i < widget.photos.length; i++)
+              for (var i = 0; i < galleryPhotos.length; i++)
                 Container(
                   key: Key('photo-dot-$i'),
                   width: 8,
@@ -85,21 +85,45 @@ class _Photo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final resolved = resolveReportMediaUrl(url);
+    if (resolved.isEmpty) {
+      return const _FallbackBox();
+    }
     return Image.network(
-      url,
+      resolved,
       fit: BoxFit.cover,
       cacheWidth: 1280,
       loadingBuilder: (_, child, progress) {
         if (progress == null) return child;
-        return _fallback();
+        return Container(
+          color: WargaColors.surfaceMuted,
+          alignment: Alignment.center,
+          child: const SizedBox(
+            width: 24,
+            height: 24,
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: WargaColors.primary,
+            ),
+          ),
+        );
       },
-      errorBuilder: (_, _, _) => _fallback(),
+      errorBuilder: (_, _, _) => const _FallbackBox(),
     );
   }
+}
 
-  Widget _fallback() {
+class _FallbackBox extends StatelessWidget {
+  const _FallbackBox();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      color: WargaColors.surfaceMuted,
+      decoration: BoxDecoration(
+        color: WargaColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      alignment: Alignment.center,
       child: Icon(
         Icons.image_outlined,
         color: WargaColors.textDark.withValues(alpha: 0.4),
